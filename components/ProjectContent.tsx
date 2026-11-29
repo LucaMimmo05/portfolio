@@ -27,7 +27,7 @@ type Props = {
 function DeviceFrame({ image, alt, kind }: { image: ProjectImage; alt: string; kind: "tablet" | "mobile" }) {
   const radius = kind === "tablet" ? "rounded-[18px] md:rounded-[26px]" : "rounded-[16px] md:rounded-[30px]";
   return (
-    <div className={`overflow-hidden ${radius} border-[3px] md:border-[6px] border-[#1c232c] bg-black shadow-[0_30px_80px_-30px_rgba(56,189,248,0.4)]`}>
+    <div className={`overflow-hidden ${radius} border-[3px] md:border-[6px] border-[#1c232c] bg-black shadow-[0_30px_80px_-30px_rgba(143, 191, 159,0.4)]`}>
       <Image src={image.src} width={image.width} height={image.height} alt={alt} unoptimized sizes={kind === "tablet" ? "(min-width: 768px) 320px, 60vw" : "(min-width: 768px) 180px, 40vw"} className="w-full h-auto" />
     </div>
   );
@@ -46,7 +46,7 @@ function Lightbox({ image, alt, onClose }: { image: ProjectImage; alt: string; o
   }, [onClose]);
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={alt} onClick={onClose} className="anim-fade fixed inset-0 z-[70] flex flex-col items-center justify-center gap-4 bg-[#05070a]/90 backdrop-blur-md p-4 md:p-10 cursor-zoom-out">
+    <div role="dialog" aria-modal="true" aria-label={alt} onClick={onClose} className="anim-fade fixed inset-0 z-[70] flex flex-col items-center justify-center gap-4 bg-[#070807]/90 backdrop-blur-md p-4 md:p-10 cursor-zoom-out">
       <button type="button" onClick={onClose} aria-label="Close" className="absolute top-4 right-4 md:top-6 md:right-6 w-10 h-10 rounded-full border border-white/15 bg-white/[0.06] text-white/80 hover:text-white flex items-center justify-center">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" /></svg>
       </button>
@@ -115,7 +115,7 @@ export default function ProjectContent({ projectKey, num, title, year, tags, lin
 
           <div className="mt-10 md:mt-14 flex flex-col items-center text-center">
             <div className="anim-fade flex items-center gap-3 text-xs">
-              <span className="font-mono text-[#38bdf8]/70">{num}</span>
+              <span className="font-mono text-accent/70">{num}</span>
               <span className="px-3 py-1 rounded-full border border-white/10 bg-white/[0.04] text-white/60">{proj.status}</span>
               <span className="text-white/40">{year}</span>
             </div>
@@ -166,9 +166,9 @@ export default function ProjectContent({ projectKey, num, title, year, tags, lin
         <div className={`max-w-[1560px] mx-auto mt-14 md:mt-20 grid grid-cols-1 ${storyCols} gap-4 md:gap-5`}>
           {proj.story.map((item, i) => (
             <AnimateIn key={item.title} delay={i * 80} className="h-full">
-              <div onPointerMove={trackPointer} className="spotlight h-full rounded-3xl border border-white/[0.06] bg-white/[0.02] p-6 md:p-7 hover:border-[#38bdf8]/25 transition-colors duration-300">
+              <div onPointerMove={trackPointer} className="spotlight h-full rounded-3xl border border-white/[0.06] bg-white/[0.02] p-6 md:p-7 hover:border-accent/25 transition-colors duration-300">
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-11 h-11 rounded-2xl border border-[#38bdf8]/25 bg-gradient-to-br from-[#38bdf8]/25 to-[#38bdf8]/5 flex items-center justify-center text-[#7dd3fc]">
+                  <div className="w-11 h-11 rounded-2xl border border-accent/25 bg-gradient-to-br from-accent/25 to-accent/5 flex items-center justify-center text-accent-soft">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       {icons[i % icons.length]}
                     </svg>
@@ -216,7 +216,7 @@ export default function ProjectContent({ projectKey, num, title, year, tags, lin
           <h3 className={`${label} mt-10 mb-5`}>{pp.highlights}</h3>
           <ul className="space-y-6">
             {proj.highlights.map((h, i) => (
-              <li key={h.label} className={`border-l-2 pl-5 ${i === 0 ? "border-[#38bdf8]" : "border-white/10"}`}>
+              <li key={h.label} className={`border-l-2 pl-5 ${i === 0 ? "border-accent" : "border-white/10"}`}>
                 <p className={`text-[15px] font-medium mb-1.5 ${i === 0 ? "text-white" : "text-white/80"}`}>{h.label}</p>
                 <p className="text-[14px] text-white/45 leading-relaxed">{h.description}</p>
               </li>
@@ -263,8 +263,8 @@ export default function ProjectContent({ projectKey, num, title, year, tags, lin
           <div className={`max-w-[1560px] mx-auto grid grid-cols-1 gap-5 md:gap-6 ${gallery.length > 1 ? "md:grid-cols-2" : "max-w-3xl"}`}>
             {gallery.map(({ image, alt }, i) => (
               <AnimateIn key={image.src} delay={i * 80} className={`h-full ${gallery.length > 1 && gallery.length % 2 === 1 && i === gallery.length - 1 ? "md:col-span-2 md:max-w-[calc(50%-12px)] md:mx-auto md:w-full" : ""}`}>
-                <figure onPointerMove={trackPointer} className="spotlight group h-full rounded-3xl border border-white/[0.06] bg-white/[0.02] p-3 md:p-4 flex flex-col gap-4 hover:border-[#38bdf8]/25 transition-colors duration-300">
-                  <button type="button" onClick={() => setZoom({ image, alt })} aria-label={alt} className="relative block w-full aspect-[16/10] overflow-hidden rounded-2xl border border-white/[0.06] bg-[#0b1018] cursor-zoom-in">
+                <figure onPointerMove={trackPointer} className="spotlight group h-full rounded-3xl border border-white/[0.06] bg-white/[0.02] p-3 md:p-4 flex flex-col gap-4 hover:border-accent/25 transition-colors duration-300">
+                  <button type="button" onClick={() => setZoom({ image, alt })} aria-label={alt} className="relative block w-full aspect-[16/10] overflow-hidden rounded-2xl border border-white/[0.06] bg-[#111312] cursor-zoom-in">
                     <Image src={image.src} fill alt={alt} unoptimized sizes="(min-width: 768px) 48vw, calc(100vw - 48px)" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
                   </button>
                   <figcaption className="px-2 pb-2 text-sm text-white/55 leading-relaxed">{alt}</figcaption>

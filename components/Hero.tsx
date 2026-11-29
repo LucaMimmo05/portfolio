@@ -41,7 +41,7 @@ export default function Hero() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.18]"
           style={{
-            backgroundImage: "radial-gradient(rgba(125,211,252,0.55) 1px, transparent 1.3px)",
+            backgroundImage: "radial-gradient(rgba(183, 216, 193,0.55) 1px, transparent 1.3px)",
             backgroundSize: "28px 28px",
             maskImage: "radial-gradient(ellipse 55% 60% at 72% 48%, black, transparent 75%)",
             WebkitMaskImage: "radial-gradient(ellipse 55% 60% at 72% 48%, black, transparent 75%)",
@@ -49,15 +49,15 @@ export default function Hero() {
         />
 
         {/* Status: available, and what I'm doing right now */}
-        <p className="anim-fade relative z-10 self-start inline-flex items-center gap-3 rounded-full border border-[#38bdf8]/20 bg-[#38bdf8]/[0.06] pl-3 pr-4 py-1.5 text-[13px]" style={{ animationDelay: "0.1s" }}>
-          <span className="flex items-center gap-2 text-[#bae6fd]">
+        <p className="anim-fade relative z-10 self-start inline-flex items-center gap-3 rounded-full border border-accent/20 bg-accent/[0.06] pl-3 pr-4 py-1.5 text-[13px]" style={{ animationDelay: "0.1s" }}>
+          <span className="flex items-center gap-2 text-accent-pale">
             <span className="relative flex w-2 h-2" aria-hidden="true">
-              <span className="absolute inset-0 rounded-full bg-[#38bdf8] animate-ping opacity-60" />
-              <span className="relative w-2 h-2 rounded-full bg-[#38bdf8]" />
+              <span className="absolute inset-0 rounded-full bg-accent animate-ping opacity-60" />
+              <span className="relative w-2 h-2 rounded-full bg-accent" />
             </span>
             {t.hero.open}
           </span>
-          <span className="w-px h-3.5 bg-[#38bdf8]/25" aria-hidden="true" />
+          <span className="w-px h-3.5 bg-accent/25" aria-hidden="true" />
           <span className="text-white/60">{t.hero.now}</span>
         </p>
 
@@ -99,7 +99,7 @@ export default function Hero() {
 
           {/* The full stack, as an object, with its own soft light */}
           <div className="relative order-1 lg:order-2 anim-fade mx-auto w-full max-w-[320px] sm:max-w-[440px] lg:max-w-[min(660px,68dvh)] 2xl:max-w-[min(880px,70dvh)] min-[2200px]:max-w-[min(1040px,72dvh)]" style={{ animationDelay: "0.2s" }}>
-            <div aria-hidden="true" className="pointer-events-none absolute -inset-[15%] rounded-full" style={{ background: "radial-gradient(closest-side, rgba(56,189,248,0.22), rgba(56,189,248,0.06) 55%, transparent)" }} />
+            <div aria-hidden="true" className="pointer-events-none absolute -inset-[15%] rounded-full" style={{ background: "radial-gradient(closest-side, rgba(143, 191, 159,0.22), rgba(143, 191, 159,0.06) 55%, transparent)" }} />
             <StackScene labels={t.hero.layers} ariaLabel={t.hero.stackLabel} replayLabel={t.hero.replay} />
           </div>
         </div>

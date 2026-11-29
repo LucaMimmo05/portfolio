@@ -28,9 +28,9 @@ export default function About() {
               <div
                 key={item.label}
                 onPointerMove={trackPointer}
-                className="spotlight group rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5 flex items-start gap-4 hover:border-[#38bdf8]/25 hover:bg-white/[0.035] transition-colors duration-300"
+                className="spotlight group rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5 flex items-start gap-4 hover:border-accent/25 hover:bg-white/[0.035] transition-colors duration-300"
               >
-                <div className="shrink-0 w-10 h-10 rounded-xl border border-[#38bdf8]/20 bg-gradient-to-br from-[#38bdf8]/20 to-[#38bdf8]/5 flex items-center justify-center text-[#7dd3fc]">
+                <div className="shrink-0 w-10 h-10 rounded-xl border border-accent/20 bg-gradient-to-br from-accent/20 to-accent/5 flex items-center justify-center text-accent-soft">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     {icons[i % icons.length]}
                   </svg>

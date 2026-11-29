@@ -4,10 +4,10 @@ import type { ProjectImage } from "@/data/projects";
 /** Soft sky glow used behind every "stage" panel: the dark take on a cloudy gradient. */
 export const stageBg = {
   background: [
-    "radial-gradient(70% 55% at 50% 0%, rgba(56,189,248,0.20), transparent 70%)",
-    "radial-gradient(35% 40% at 88% 25%, rgba(125,211,252,0.10), transparent 70%)",
-    "radial-gradient(35% 40% at 10% 70%, rgba(56,189,248,0.07), transparent 70%)",
-    "linear-gradient(180deg, #0c1824 0%, #090d12 60%, #080808 100%)",
+    "radial-gradient(70% 55% at 50% 0%, rgba(143, 191, 159,0.20), transparent 70%)",
+    "radial-gradient(35% 40% at 88% 25%, rgba(183, 216, 193,0.10), transparent 70%)",
+    "radial-gradient(35% 40% at 10% 70%, rgba(143, 191, 159,0.07), transparent 70%)",
+    "linear-gradient(180deg, #101812 0%, #0a0d0b 60%, #080808 100%)",
   ].join(", "),
 };
 
@@ -27,8 +27,8 @@ export const label = "text-[11px] tracking-[0.2em] uppercase text-white/40";
 /** Small rounded label that opens each section. */
 export function Pill({ children, as: Tag = "span" }: { children: React.ReactNode; as?: "span" | "div" }) {
   return (
-    <Tag className="inline-flex items-center gap-2 rounded-full border border-[#38bdf8]/20 bg-[#38bdf8]/[0.07] px-3 py-1 text-[11px] font-medium tracking-[0.14em] uppercase text-[#7dd3fc]">
-      <span className="w-1 h-1 rounded-full bg-[#38bdf8]" aria-hidden="true" />
+    <Tag className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.07] px-3 py-1 text-[11px] font-medium tracking-[0.14em] uppercase text-accent-soft">
+      <span className="w-1 h-1 rounded-full bg-accent" aria-hidden="true" />
       {children}
     </Tag>
   );
@@ -42,7 +42,7 @@ export function BrowserFrame({ image, alt, url, sizes, priority }: {
   priority?: boolean;
 }) {
   return (
-    <div className="overflow-hidden rounded-xl md:rounded-2xl border border-white/10 bg-[#0d1117] shadow-[0_40px_120px_-30px_rgba(56,189,248,0.35)]">
+    <div className="overflow-hidden rounded-xl md:rounded-2xl border border-white/10 bg-[#0f110f] shadow-[0_40px_120px_-30px_rgba(143, 191, 159,0.35)]">
       <div className="flex items-center gap-3 px-4 h-9 border-b border-white/[0.06] bg-white/[0.03]">
         <div className="flex gap-1.5" aria-hidden="true">
           <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
@@ -57,7 +57,7 @@ export function BrowserFrame({ image, alt, url, sizes, priority }: {
         <span className="w-[42px]" aria-hidden="true" />
       </div>
       {/* Every screenshot is shown at the same 16:10 ratio, cropped from the top */}
-      <div className="relative aspect-[16/10] bg-[#0b1018]">
+      <div className="relative aspect-[16/10] bg-[#111312]">
         {/* Served as-is: the source WebPs are already small, and skipping re-encoding keeps UI text crisp */}
         <Image src={image.src} fill alt={alt} sizes={sizes} priority={priority} unoptimized className="object-cover object-top" />
       </div>

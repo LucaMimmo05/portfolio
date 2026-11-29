@@ -6,7 +6,7 @@ import { ImageResponse } from "next/og";
 
 export const ogSize = { width: 1200, height: 630 };
 
-const accent = "#38bdf8";
+const accent = "#8fbf9f";
 
 async function fonts() {
   const dir = join(process.cwd(), "assets/fonts");
@@ -48,10 +48,10 @@ export async function renderHomeOg({ role, open }: { role: string; open: string 
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", fontWeight: 600, fontSize: 176, lineHeight: 0.9, letterSpacing: -6 }}>
-          <span style={{ color: "#080808", WebkitTextStroke: "4px rgba(56,189,248,0.85)" }}>SOFTWARE</span>
+          <span style={{ color: "#080808", WebkitTextStroke: "4px rgba(143, 191, 159,0.85)" }}>SOFTWARE</span>
           <span
             style={{
-              backgroundImage: "linear-gradient(95deg, #38bdf8 0%, #7dd3fc 50%, #bae6fd 100%)",
+              backgroundImage: "linear-gradient(95deg, #8fbf9f 0%, #b7d8c1 50%, #dcebe0 100%)",
               backgroundClip: "text",
               color: "transparent",
             }}

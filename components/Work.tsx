@@ -29,7 +29,7 @@ export default function Work() {
               <Link
                 href={href(`/work/${p.slug}`)}
                 onPointerMove={trackPointer}
-                className="spotlight group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center rounded-[28px] md:rounded-[36px] border border-white/[0.06] bg-white/[0.015] p-3 md:p-4 hover:border-[#38bdf8]/25 transition-colors duration-500"
+                className="spotlight group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center rounded-[28px] md:rounded-[36px] border border-white/[0.06] bg-white/[0.015] p-3 md:p-4 hover:border-accent/25 transition-colors duration-500"
               >
                 <div className={`lg:col-span-6 overflow-hidden rounded-[22px] md:rounded-[28px] ${flip ? "lg:order-2" : ""}`}>
                   <div className="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
@@ -39,7 +39,7 @@ export default function Work() {
 
                 <div className={`lg:col-span-6 px-3 pb-5 lg:p-6 ${flip ? "lg:order-1" : ""}`}>
                   <div className="flex items-center gap-3 text-xs">
-                    <span className="font-mono text-[#38bdf8]/70">{p.num}</span>
+                    <span className="font-mono text-accent/70">{p.num}</span>
                     <span className="px-2.5 py-1 rounded-full border border-white/10 bg-white/[0.04] text-white/60">{proj.status}</span>
                     <span className="text-white/40">{p.year}</span>
                   </div>
@@ -52,7 +52,7 @@ export default function Work() {
                       <span key={tag} className="text-xs text-white/60 border border-white/10 bg-white/[0.03] px-2.5 py-1 rounded-full">{tag}</span>
                     ))}
                   </div>
-                  <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-[#7dd3fc]">
+                  <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-accent-soft">
                     {t.work.cta}
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
                       <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />

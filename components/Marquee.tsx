@@ -13,7 +13,7 @@ export default function Marquee() {
             <span className="text-sm font-medium text-white/40 px-6 tracking-wide whitespace-nowrap">
               {skill}
             </span>
-            <span className="text-[#38bdf8] opacity-40 text-xs">✦</span>
+            <span className="text-accent opacity-40 text-xs">✦</span>
           </div>
         ))}
       </div>

@@ -53,7 +53,7 @@ export function Spotlight({ children, className = "", as: Tag = "div" }: { child
   );
 }
 
-/** Thin sky-blue bar at the top of the page that fills as you scroll. */
+/** Thin accent bar at the top of the page that fills as you scroll. */
 export function ScrollProgress() {
   const bar = useRef<HTMLDivElement>(null);
 
@@ -77,7 +77,7 @@ export function ScrollProgress() {
 
   return (
     <div aria-hidden="true" className="fixed top-0 left-0 right-0 z-[60] h-[2px] pointer-events-none">
-      <div ref={bar} className="h-full origin-left scale-x-0 bg-gradient-to-r from-[#38bdf8] via-[#7dd3fc] to-[#bae6fd]" />
+      <div ref={bar} className="h-full origin-left scale-x-0 bg-gradient-to-r from-accent via-accent-soft to-accent-pale" />
     </div>
   );
 }

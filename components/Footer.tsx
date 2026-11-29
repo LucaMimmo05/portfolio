@@ -13,8 +13,8 @@ export default function Footer() {
         <p className="text-xl font-semibold text-white/90 tracking-tight">Luca Mimmo</p>
         <p className="text-sm text-white/55 leading-relaxed">{t.footer.tagline}</p>
         <div className="flex items-center gap-2 pt-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]/60 animate-pulse" />
-          <span className="text-xs text-[#7dd3fc]">{t.footer.open}</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-accent/60 animate-pulse" />
+          <span className="text-xs text-accent-soft">{t.footer.open}</span>
         </div>
       </div>
 

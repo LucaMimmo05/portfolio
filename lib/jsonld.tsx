@@ -34,7 +34,6 @@ export function personJsonLd(lang: Lang) {
         disambiguatingDescription: t.seo.disambiguatingDescription,
         nationality: { "@type": "Country", name: "Italy" },
         address: { "@type": "PostalAddress", addressCountry: "IT" },
-        worksFor: { "@type": "Organization", name: "Newmann", url: "https://newmann.ai" },
         // Only finished programmes count as alumniOf; ongoing ones are not alumni yet
         alumniOf: t.experience.edu
           .filter((e) => !/present/i.test(e.period))

@@ -50,9 +50,9 @@ export default function CvDownload({ className = "" }: { className?: string }) {
         aria-label={`${t.cv.language}: ${files[choice].label}`}
         onClick={() => { setActive(order.indexOf(choice)); setOpen((o) => !o); }}
         onKeyDown={(e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); setActive(order.indexOf(choice)); setOpen(true); } }}
-        className="flex items-center gap-2 rounded-l-full pl-4 pr-3 py-3 text-sm text-white/80 hover:text-white hover:bg-white/[0.04] transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8]/50"
+        className="flex items-center gap-2 rounded-l-full pl-4 pr-3 py-3 text-sm text-white/80 hover:text-white hover:bg-white/[0.04] transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
       >
-        <span className="rounded-md bg-[#38bdf8]/12 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#7dd3fc]">{files[choice].short}</span>
+        <span className="rounded-md bg-accent/12 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-accent-soft">{files[choice].short}</span>
         {files[choice].label}
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={`text-white/50 transition-transform duration-300 ${open ? "rotate-180" : ""}`} aria-hidden="true">
           <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
@@ -64,7 +64,7 @@ export default function CvDownload({ className = "" }: { className?: string }) {
       <a
         href={files[choice].href}
         download
-        className="group inline-flex items-center gap-2 rounded-r-full pl-3 pr-4 py-3 text-sm font-medium text-white hover:bg-white/[0.06] transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38bdf8]/50"
+        className="group inline-flex items-center gap-2 rounded-r-full pl-3 pr-4 py-3 text-sm font-medium text-white hover:bg-white/[0.06] transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
       >
         {t.cv.download}
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true">
@@ -87,7 +87,7 @@ export default function CvDownload({ className = "" }: { className?: string }) {
           aria-label={t.cv.language}
           aria-activedescendant={open ? `${id}-${order[active]}` : undefined}
           onKeyDown={onListKey}
-          className="rounded-xl bg-[#0b1118] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] focus:outline-none"
+          className="rounded-xl bg-[#111312] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] focus:outline-none"
         >
           {order.map((key, i) => {
             const selected = key === choice;
@@ -103,10 +103,10 @@ export default function CvDownload({ className = "" }: { className?: string }) {
                   active === i ? "bg-white/[0.07] text-white" : "text-white/70"
                 }`}
               >
-                <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold tracking-wide ${selected ? "bg-[#38bdf8]/15 text-[#7dd3fc]" : "bg-white/[0.06] text-white/50"}`}>{files[key].short}</span>
+                <span className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold tracking-wide ${selected ? "bg-accent/15 text-accent-soft" : "bg-white/[0.06] text-white/50"}`}>{files[key].short}</span>
                 <span className="flex-1">{files[key].label}</span>
                 {selected && (
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" strokeWidth="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b7d8c1" strokeWidth="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 )}
               </li>
             );
