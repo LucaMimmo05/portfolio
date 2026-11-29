@@ -23,7 +23,7 @@ export const translations = {
     },
     about: {
       label: "About",
-      h1: "Full-stack,", h2: "with real products behind me.",
+      h1: "Full-stack,", h2: "with real products behind me",
       p1: "I'm Luca Mimmo, a full-stack developer from Gallarate, Italy. I build web apps end to end (React and Next.js on the frontend, Java with Spring Boot or Quarkus on the backend), and from February to November 2026 I did it in production as founding developer at Newmann.",
       p2: "I finished ITS Incom in 2026. When something doesn't work, I stay on it until I understand why.",
       facts: [
@@ -194,11 +194,12 @@ export const translations = {
       ],
     },
     contact: {
-      label: "Get in touch",
-      name: "Your name", email: "you@email.com",
+      label: "Contact",
+      nameLabel: "Name", emailLabel: "Email", messageLabel: "Message",
+      name: "Jane Doe", email: "you@email.com",
       message: "What are you working on?",
       send: "Send message", sending: "Sending…", sent: "Message sent. I'll get back to you soon.",
-      h1: "Let's build", h2: "something together.",
+      h1: "Hiring a full‑stack developer?", h2: "Let's talk",
       another: "Send another",
       error: "The message didn't go through. Try again, or email me directly.",
       limited: "You've sent a few messages already. Try again in a few minutes, or email me directly.",
@@ -235,7 +236,7 @@ export const translations = {
     },
     about: {
       label: "Chi sono",
-      h1: "Full-stack,", h2: "con prodotti veri alle spalle.",
+      h1: "Full-stack,", h2: "con prodotti veri alle spalle",
       p1: "Sono Luca Mimmo, sviluppatore full-stack di Gallarate. Costruisco web app da cima a fondo (React e Next.js sul frontend, Java con Spring Boot o Quarkus sul backend) e da febbraio a novembre 2026 l'ho fatto in produzione come founding developer in Newmann.",
       p2: "Ho concluso l'ITS Incom nel 2026. Quando qualcosa non funziona, ci resto sopra finché non capisco perché.",
       facts: [
@@ -406,11 +407,12 @@ export const translations = {
       ],
     },
     contact: {
-      label: "Contattami",
-      name: "Il tuo nome", email: "tu@email.com",
+      label: "Contatti",
+      nameLabel: "Nome", emailLabel: "Email", messageLabel: "Messaggio",
+      name: "Mario Rossi", email: "tu@email.com",
       message: "Su cosa stai lavorando?",
       send: "Invia messaggio", sending: "Invio in corso…", sent: "Messaggio inviato. Ti rispondo a breve.",
-      h1: "Costruiamo", h2: "qualcosa insieme.",
+      h1: "Cerchi uno sviluppatore full‑stack?", h2: "Parliamone",
       another: "Invia un altro messaggio",
       error: "Il messaggio non è partito. Riprova, oppure scrivimi direttamente.",
       limited: "Hai già inviato diversi messaggi. Riprova tra qualche minuto, oppure scrivimi direttamente.",

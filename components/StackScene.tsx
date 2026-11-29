@@ -11,7 +11,7 @@ const TRACE = [
   { at: 1.2, tag: "UI", text: "GET /api/labels", tone: "text-white/85" },
   { at: 1.75, tag: "API", text: "JWT ok · LabelService", tone: "text-white/70" },
   { at: 2.2, tag: "DB", text: "SELECT … 13 rows", tone: "text-white/70" },
-  { at: 3.5, tag: "200", text: "OK · 42 ms", tone: "text-emerald-300" },
+  { at: 3.5, tag: "200", text: "OK · 42 ms", tone: "text-ok" },
 ];
 
 /**
@@ -92,16 +92,16 @@ export default function StackScene({ labels, ariaLabel, replayLabel }: { labels:
               style={{
                 transform: `translateZ(${p.z}px)`,
                 transition: `transform 1.4s ${EASE}`,
-                background: "linear-gradient(145deg, rgba(34,50,40,0.78), rgba(12,16,13,0.74))",
-                boxShadow: "inset 0 0 0 1px rgba(183, 216, 193,0.24), inset 0 1px 0 rgba(255,255,255,0.14), 0 40px 80px -40px rgba(0,0,0,0.9)",
+                background: "linear-gradient(145deg, color-mix(in srgb, color-mix(in srgb, var(--color-accent) 16%, var(--color-page)) 80%, transparent), color-mix(in srgb, var(--color-page) 76%, transparent))",
+                boxShadow: "inset 0 0 0 1px color-mix(in srgb, var(--color-accent-soft) 24%, transparent), inset 0 1px 0 rgba(255,255,255,0.12), 0 40px 80px -40px rgba(0,0,0,0.9)",
               }}
             >
               {/* Glass sheen */}
               <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(120deg, rgba(255,255,255,0.08), transparent 35%)" }} />
               {run > 0 && <div key={run} aria-hidden="true" className="stack-ping absolute inset-0 rounded-[22px]" style={{ animationDelay: p.delay }} />}
               <div className="absolute left-5 top-4 flex items-baseline gap-3">
-                <span className="text-[15px] font-semibold text-white">{p.label}</span>
-                <span className="text-[11px] text-accent-soft/80">{p.tech}</span>
+                <span className="text-[15px] font-medium text-white">{p.label}</span>
+                <span className="text-xs text-accent-soft">{p.tech}</span>
               </div>
               {p.key === "ui" && (
                 <div className="absolute inset-x-5 bottom-5 top-12 flex gap-3" aria-hidden="true">
@@ -119,7 +119,7 @@ export default function StackScene({ labels, ariaLabel, replayLabel }: { labels:
                     <div key={path} className="flex items-center gap-2 rounded-md bg-white/[0.04] px-2 py-1.5">
                       <span className="text-accent-soft">{m}</span>
                       <span className="text-white/75">{path}</span>
-                      <span className="ml-auto text-emerald-300/90">{code}</span>
+                      <span className="ml-auto text-ok">{code}</span>
                     </div>
                   ))}
                 </div>
@@ -145,21 +145,21 @@ export default function StackScene({ labels, ariaLabel, replayLabel }: { labels:
         onClick={() => setRun((n) => n + 1)}
         aria-label={replayLabel}
         title={replayLabel}
-        className="hidden sm:block absolute left-0 bottom-[2%] lg:-left-[4%] w-[250px] rounded-[18px] p-1 bg-white/[0.04] ring-1 ring-white/10 text-left transition-transform duration-500 hover:-translate-y-0.5 active:scale-[0.98]"
+        className="hidden sm:block absolute left-0 bottom-[2%] lg:-left-[4%] w-[280px] rounded-[18px] p-1 bg-white/[0.04] ring-1 ring-white/10 text-left transition-transform duration-500 hover:-translate-y-0.5 active:scale-[0.98]"
         style={{ transitionTimingFunction: EASE }}
       >
-        <div className="rounded-[14px] bg-[#111312]/95 px-3.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+        <div className="rounded-[14px] bg-raised/95 px-3.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
           <div className="flex items-center justify-between mb-2">
-            <span className="flex items-center gap-1.5 text-[11px] text-white/55">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+            <span className="flex items-center gap-1.5 text-xs text-white/60">
+              <span className="w-1.5 h-1.5 rounded-full bg-ok" aria-hidden="true" />
               trace
             </span>
-            <span className="text-[10px] text-white/35 font-mono">#{String(1000 + run).slice(-4)}</span>
+            <span className="text-xs text-white/60 font-mono">#{String(1000 + run).slice(-4)}</span>
           </div>
-          <ol key={run} className="space-y-1 font-mono text-[11px]">
+          <ol key={run} className="space-y-1 font-mono text-xs">
             {TRACE.map((row) => (
               <li key={row.tag} className="trace-row flex items-center gap-2" style={{ animationDelay: `${row.at}s` }}>
-                <span className={`w-9 shrink-0 ${row.tag === "200" ? "text-emerald-300" : "text-accent-soft"}`}>{row.tag}</span>
+                <span className={`w-9 shrink-0 ${row.tag === "200" ? "text-ok" : "text-accent-soft"}`}>{row.tag}</span>
                 <span className={`truncate ${row.tone}`}>{row.text}</span>
               </li>
             ))}

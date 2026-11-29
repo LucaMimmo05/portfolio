@@ -10,11 +10,11 @@ export default function Footer() {
     <footer className="mx-4 md:mx-6 mb-6 rounded-[28px] md:rounded-[36px] border border-white/[0.06] bg-white/[0.015] px-6 md:px-14 pt-12 pb-8">
       <div className="mb-12 flex flex-col md:flex-row md:justify-between gap-12">
       <div className="space-y-4 max-w-sm">
-        <p className="text-xl font-semibold text-white/90 tracking-tight">Luca Mimmo</p>
+        <p className="text-xl font-medium text-white/90 tracking-tight">Luca Mimmo</p>
         <p className="text-sm text-white/55 leading-relaxed">{t.footer.tagline}</p>
         <div className="flex items-center gap-2 pt-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-accent/60 animate-pulse" />
-          <span className="text-xs text-accent-soft">{t.footer.open}</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-ok" aria-hidden="true" />
+          <span className="font-mono text-xs text-white/60">{t.footer.open}</span>
         </div>
       </div>
 
@@ -47,8 +47,8 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/5 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <span className="text-xs text-white/40">{t.footer.copy}</span>
-        <span className="text-xs text-white/30">{t.footer.built}</span>
+        <span className="text-xs text-white/60">{t.footer.copy}</span>
+        <span className="text-xs text-white/60">{t.footer.built}</span>
       </div>
     </footer>
   );

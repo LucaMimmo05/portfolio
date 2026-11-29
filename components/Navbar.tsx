@@ -116,13 +116,13 @@ export default function Navbar() {
         className="fixed top-3 md:top-4 inset-x-3 md:inset-x-6 z-50"
       >
         <div
-          className={`mx-auto flex items-center justify-between gap-4 rounded-full pl-5 pr-2 py-2 transition-all duration-700 ${
-            scrolled && !open ? "bg-[#111312]/75 backdrop-blur-xl ring-1 ring-white/10 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.9)] max-w-[1100px]" : "ring-1 ring-transparent max-w-[2400px]"
+          className={`mx-auto flex items-center justify-between gap-4 rounded-full pl-5 pr-2 py-2 transition-[background-color,box-shadow,max-width] duration-700 ${
+            scrolled && !open ? "bg-page/80 backdrop-blur-xl ring-1 ring-white/10 max-w-[1100px]" : "ring-1 ring-transparent max-w-[2400px]"
           }`}
           style={{ transitionTimingFunction: EASE }}
         >
-          <Link href={href("/")} onClick={close} className="relative z-[61] flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white/85 hover:text-white transition-colors duration-300">
-            <span className="flex w-7 h-7 items-center justify-center rounded-full bg-accent/12 ring-1 ring-accent/25 text-[11px] font-bold leading-none text-accent-soft">
+          <Link href={href("/")} onClick={close} className="relative z-[61] flex items-center gap-2.5 text-sm font-medium tracking-tight text-white/85 hover:text-white transition-colors duration-300">
+            <span className="flex w-7 h-7 items-center justify-center rounded-full ring-1 ring-white/15 font-mono text-[11px] font-medium leading-none text-white/80">
               LM
             </span>
             Luca Mimmo
@@ -176,7 +176,7 @@ export default function Navbar() {
               onClick={rememberLang}
               aria-label={t.nav.switchLang}
               title={t.nav.switchLang}
-              className="rounded-full px-3 py-2 text-xs font-medium uppercase tracking-wider text-white/50 hover:text-white hover:bg-white/[0.06] transition-colors duration-300"
+              className="rounded-full px-3 py-2 font-mono text-xs uppercase text-white/50 hover:text-white hover:bg-white/[0.06] transition-colors duration-300"
             >
               {otherLang}
             </Link>
@@ -208,13 +208,12 @@ export default function Navbar() {
         id="site-menu"
         aria-hidden={!open}
         inert={!open}
-        className="fixed inset-0 z-40 overflow-y-auto bg-[#0a0b0a]/95 backdrop-blur-2xl"
+        className="fixed inset-0 z-40 overflow-y-auto bg-page/95 backdrop-blur-2xl"
         style={{
           clipPath: open ? `circle(150% at ${origin.x} ${origin.y})` : `circle(0px at ${origin.x} ${origin.y})`,
           transition: `clip-path ${open ? 0.9 : 0.6}s ${EASE}`,
         }}
       >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(60% 50% at 15% 20%, rgba(143, 191, 159,0.14), transparent 70%), radial-gradient(40% 40% at 90% 90%, rgba(143, 191, 159,0.08), transparent 70%)" }} />
 
         <div className="relative min-h-full max-w-[1500px] mx-auto px-6 md:px-14 pt-28 md:pt-32 pb-10 grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-20">
           {/* Sections */}
@@ -234,14 +233,14 @@ export default function Navbar() {
                     }}
                   >
                     <span
-                      className="font-semibold tracking-[-0.045em] leading-[1.02] text-white/45 group-hover:text-white group-focus-visible:text-white transition-colors duration-300"
+                      className="font-medium tracking-[-0.04em] leading-[1.02] text-white/60 group-hover:text-white group-focus-visible:text-white transition-colors duration-300"
                       style={{ fontSize: "clamp(2.75rem, 7.5vw, 7.5rem)" }}
                     >
                       {l.label}
                     </span>
                     <span
                       aria-hidden="true"
-                      className="flex w-12 h-12 md:w-16 md:h-16 shrink-0 items-center justify-center rounded-full bg-accent text-[#0d1610] opacity-0 -translate-x-4 scale-75 group-hover:opacity-100 group-hover:translate-x-0 group-hover:scale-100 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:scale-100 transition-all duration-500"
+                      className="flex w-12 h-12 md:w-16 md:h-16 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-[opacity,transform] duration-300"
                       style={{ transitionTimingFunction: EASE }}
                     >
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M7 17L17 7M17 7H8M17 7v9" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -258,26 +257,24 @@ export default function Navbar() {
             style={{ opacity: open ? 1 : 0, transform: open ? "none" : "translateY(24px)", transition: `opacity 0.7s ${EASE}, transform 0.9s ${EASE}`, transitionDelay: open ? "420ms" : "0ms" }}
           >
             <div>
-              <p className="mb-4 text-sm text-white/45">{t.nav.caseStudies}</p>
+              <p className="mb-4 text-sm text-white/60">{t.nav.caseStudies}</p>
               <ul className="space-y-3">
                 {projects.map((p) => (
                   <li key={p.slug}>
                     <Link
                       href={href(`/work/${p.slug}`)}
                       onClick={close}
-                      className="group flex items-center gap-4 rounded-[22px] p-1.5 pr-5 bg-white/[0.03] ring-1 ring-white/[0.07] hover:ring-accent/30 hover:bg-white/[0.05] transition-all duration-500"
+                      className="group flex items-center gap-4 rounded-[22px] p-1.5 pr-5 bg-white/[0.03] ring-1 ring-white/[0.07] hover:ring-white/20 hover:bg-white/[0.05] transition-[background-color,box-shadow] duration-300"
                       style={{ transitionTimingFunction: EASE }}
                     >
                       <span className="block w-24 md:w-28 shrink-0 overflow-hidden rounded-[16px]">
-                        <span className="block transition-transform duration-700 group-hover:scale-[1.06]" style={{ transitionTimingFunction: EASE }}>
-                          <ProjectCover projectKey={p.key} title={p.title} variant="mark" />
-                        </span>
+                        <ProjectCover projectKey={p.key} title={p.title} variant="mark" />
                       </span>
                       <span className="flex-1 min-w-0">
                         <span className="block text-base font-medium text-white">{p.title}</span>
                         <span className="block truncate text-[13px] text-white/50">{p.tags.slice(0, 3).join(" · ")}</span>
                       </span>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="shrink-0 text-white/40 group-hover:text-accent-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-500" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="shrink-0 text-white/60 group-hover:text-accent-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-[color,transform] duration-300" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     </Link>
                   </li>
                 ))}

@@ -4,8 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useLang } from "@/context/LangContext";
 import AnimateIn from "@/components/AnimateIn";
-import { BrowserFrame, Pill, hostOf, icons, label, stageBg } from "@/components/ui";
-import { RevealWords, trackPointer } from "@/components/motion";
+import { BrowserFrame, Pill, hostOf, label, stageBg } from "@/components/ui";
+import { RevealWords } from "@/components/motion";
 import type { ProjectImage, ProjectKey } from "@/data/projects";
 
 type ProjectLink = { label: string; href: string };
@@ -27,7 +27,7 @@ type Props = {
 function DeviceFrame({ image, alt, kind }: { image: ProjectImage; alt: string; kind: "tablet" | "mobile" }) {
   const radius = kind === "tablet" ? "rounded-[18px] md:rounded-[26px]" : "rounded-[16px] md:rounded-[30px]";
   return (
-    <div className={`overflow-hidden ${radius} border-[3px] md:border-[6px] border-[#1c232c] bg-black shadow-[0_30px_80px_-30px_rgba(143, 191, 159,0.4)]`}>
+    <div className={`overflow-hidden ${radius} border-[3px] md:border-[6px] border-[#1c232c] bg-black`}>
       <Image src={image.src} width={image.width} height={image.height} alt={alt} unoptimized sizes={kind === "tablet" ? "(min-width: 768px) 320px, 60vw" : "(min-width: 768px) 180px, 40vw"} className="w-full h-auto" />
     </div>
   );
@@ -46,7 +46,7 @@ function Lightbox({ image, alt, onClose }: { image: ProjectImage; alt: string; o
   }, [onClose]);
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={alt} onClick={onClose} className="anim-fade fixed inset-0 z-[70] flex flex-col items-center justify-center gap-4 bg-[#070807]/90 backdrop-blur-md p-4 md:p-10 cursor-zoom-out">
+    <div role="dialog" aria-modal="true" aria-label={alt} onClick={onClose} className="anim-fade fixed inset-0 z-[70] flex flex-col items-center justify-center gap-4 bg-page/90 backdrop-blur-md p-4 md:p-10 cursor-zoom-out">
       <button type="button" onClick={onClose} aria-label="Close" className="absolute top-4 right-4 md:top-6 md:right-6 w-10 h-10 rounded-full border border-white/15 bg-white/[0.06] text-white/80 hover:text-white flex items-center justify-center">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" /></svg>
       </button>
@@ -67,7 +67,7 @@ function LinkButtons({ links }: { links: readonly ProjectLink[] }) {
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-full transition-all duration-200 ${
+            className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-full transition-colors duration-200 ${
               isGitHub
                 ? "border border-white/12 bg-white/[0.03] text-white/65 hover:border-white/28 hover:text-white"
                 : "bg-white text-black hover:bg-white/85"
@@ -106,7 +106,7 @@ export default function ProjectContent({ projectKey, num, title, year, tags, lin
       {/* Hero: centered, like the reference */}
       <section className="relative rounded-[28px] md:rounded-[40px] border border-white/[0.06] overflow-hidden" style={stageBg}>
         <div className="px-6 md:px-14 pt-8 md:pt-10">
-          <Link href={href("/#work")} className="group inline-flex items-center gap-2 text-sm text-white/45 hover:text-white transition-colors duration-200">
+          <Link href={href("/#work")} className="group inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors duration-200">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="group-hover:-translate-x-0.5 transition-transform duration-200" aria-hidden="true">
               <path d="M19 12H5M5 12l7 7M5 12l7-7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -116,8 +116,8 @@ export default function ProjectContent({ projectKey, num, title, year, tags, lin
           <div className="mt-10 md:mt-14 flex flex-col items-center text-center">
             <div className="anim-fade flex items-center gap-3 text-xs">
               <span className="font-mono text-accent/70">{num}</span>
-              <span className="px-3 py-1 rounded-full border border-white/10 bg-white/[0.04] text-white/60">{proj.status}</span>
-              <span className="text-white/40">{year}</span>
+              <span className="font-mono text-white/60">{proj.status}</span>
+              <span className="text-white/60">{year}</span>
             </div>
             <h1 className="anim-fade-up mt-6 font-medium tracking-[-0.04em] text-white leading-[0.95]" style={{ fontSize: "clamp(3rem, 8vw, 12rem)" }}>
               {title}
@@ -166,15 +166,8 @@ export default function ProjectContent({ projectKey, num, title, year, tags, lin
         <div className={`max-w-[1560px] mx-auto mt-14 md:mt-20 grid grid-cols-1 ${storyCols} gap-4 md:gap-5`}>
           {proj.story.map((item, i) => (
             <AnimateIn key={item.title} delay={i * 80} className="h-full">
-              <div onPointerMove={trackPointer} className="spotlight h-full rounded-3xl border border-white/[0.06] bg-white/[0.02] p-6 md:p-7 hover:border-accent/25 transition-colors duration-300">
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-11 h-11 rounded-2xl border border-accent/25 bg-gradient-to-br from-accent/25 to-accent/5 flex items-center justify-center text-accent-soft">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      {icons[i % icons.length]}
-                    </svg>
-                  </div>
-                  <span className="text-xs font-mono text-white/25">0{i + 1}</span>
-                </div>
+              <div className="h-full rounded-3xl border border-white/[0.06] bg-white/[0.02] p-6 md:p-7">
+                <span className="block mb-6 text-xs font-mono text-white/60">0{i + 1}</span>
                 <h3 className="text-lg font-medium text-white/90 mb-3">{item.title}</h3>
                 <p className="text-[14px] text-white/50 leading-relaxed">{item.body}</p>
               </div>
@@ -206,7 +199,7 @@ export default function ProjectContent({ projectKey, num, title, year, tags, lin
               <button type="button" onClick={() => setZoom({ image: roleShot, alt: proj.gallery[1] })} className="block w-full text-left rounded-[28px] border border-white/[0.06] p-4 md:p-8 cursor-zoom-in" style={stageBg}>
                 <BrowserFrame image={roleShot} alt={proj.gallery[1]} url={url} sizes="(min-width: 768px) 45vw, calc(100vw - 32px)" />
               </button>
-              <figcaption className="text-xs text-white/35 px-1">{proj.gallery[1]}</figcaption>
+              <figcaption className="text-xs text-white/60 px-1">{proj.gallery[1]}</figcaption>
             </figure>
           </AnimateIn>
         )}
@@ -218,7 +211,7 @@ export default function ProjectContent({ projectKey, num, title, year, tags, lin
             {proj.highlights.map((h, i) => (
               <li key={h.label} className={`border-l-2 pl-5 ${i === 0 ? "border-accent" : "border-white/10"}`}>
                 <p className={`text-[15px] font-medium mb-1.5 ${i === 0 ? "text-white" : "text-white/80"}`}>{h.label}</p>
-                <p className="text-[14px] text-white/45 leading-relaxed">{h.description}</p>
+                <p className="text-[14px] text-white/60 leading-relaxed">{h.description}</p>
               </li>
             ))}
           </ul>
@@ -263,9 +256,9 @@ export default function ProjectContent({ projectKey, num, title, year, tags, lin
           <div className={`max-w-[1560px] mx-auto grid grid-cols-1 gap-5 md:gap-6 ${gallery.length > 1 ? "md:grid-cols-2" : "max-w-3xl"}`}>
             {gallery.map(({ image, alt }, i) => (
               <AnimateIn key={image.src} delay={i * 80} className={`h-full ${gallery.length > 1 && gallery.length % 2 === 1 && i === gallery.length - 1 ? "md:col-span-2 md:max-w-[calc(50%-12px)] md:mx-auto md:w-full" : ""}`}>
-                <figure onPointerMove={trackPointer} className="spotlight group h-full rounded-3xl border border-white/[0.06] bg-white/[0.02] p-3 md:p-4 flex flex-col gap-4 hover:border-accent/25 transition-colors duration-300">
-                  <button type="button" onClick={() => setZoom({ image, alt })} aria-label={alt} className="relative block w-full aspect-[16/10] overflow-hidden rounded-2xl border border-white/[0.06] bg-[#111312] cursor-zoom-in">
-                    <Image src={image.src} fill alt={alt} unoptimized sizes="(min-width: 768px) 48vw, calc(100vw - 48px)" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+                <figure className="group h-full rounded-3xl border border-white/[0.06] bg-white/[0.02] p-3 md:p-4 flex flex-col gap-4 hover:border-accent/25 transition-colors duration-300">
+                  <button type="button" onClick={() => setZoom({ image, alt })} aria-label={alt} className="relative block w-full aspect-[16/10] overflow-hidden rounded-2xl border border-white/[0.06] bg-raised cursor-zoom-in">
+                    <Image src={image.src} fill alt={alt} unoptimized sizes="(min-width: 768px) 48vw, calc(100vw - 48px)" className="object-cover object-top" />
                   </button>
                   <figcaption className="px-2 pb-2 text-sm text-white/55 leading-relaxed">{alt}</figcaption>
                 </figure>

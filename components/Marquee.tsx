@@ -10,10 +10,10 @@ export default function Marquee() {
       <div className="marquee-track">
         {[...skills, ...skills].map((skill, i) => (
           <div key={i} className="flex items-center shrink-0">
-            <span className="text-sm font-medium text-white/40 px-6 tracking-wide whitespace-nowrap">
+            <span className="font-mono text-sm text-white/60 px-5 whitespace-nowrap">
               {skill}
             </span>
-            <span className="text-accent opacity-40 text-xs">✦</span>
+            <span className="text-white/20" aria-hidden="true">/</span>
           </div>
         ))}
       </div>
