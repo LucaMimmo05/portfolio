@@ -25,6 +25,7 @@ export default function Navbar() {
   const [hovered, setHovered] = useState<Section | null>(null);
   const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
   const firstLink = useRef<HTMLAnchorElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
 
   const otherLang = lang === "en" ? "it" : "en";
   const basePath = pathname.replace(/^\/(it|en)(?=\/|$)/, "") || "/";
@@ -60,12 +61,15 @@ export default function Navbar() {
 
   // Lock scroll, close on Escape, move focus into the menu
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    // Lock both html and body: on mobile Chrome body alone still lets the page (and the toolbar) scroll
+    const root = document.documentElement;
+    root.style.overflow = document.body.style.overflow = open ? "hidden" : "";
     if (!open) return;
+    if (menu.current) menu.current.scrollTop = 0;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); menuButton.current?.focus(); } };
     document.addEventListener("keydown", onKey);
     const focus = setTimeout(() => firstLink.current?.focus({ preventScroll: true }), 350);
-    return () => { document.removeEventListener("keydown", onKey); clearTimeout(focus); document.body.style.overflow = ""; };
+    return () => { document.removeEventListener("keydown", onKey); clearTimeout(focus); root.style.overflow = document.body.style.overflow = ""; };
   }, [open]);
 
   // Measure where the gliding pill should sit: the hovered item, otherwise the current section
@@ -205,17 +209,22 @@ export default function Navbar() {
 
       {/* Full-screen menu: grows out of the button as a circle */}
       <div
+        ref={menu}
         id="site-menu"
         aria-hidden={!open}
         inert={!open}
-        className="fixed inset-0 z-40 overflow-y-auto bg-page/95 backdrop-blur-2xl"
+        className="fixed inset-x-0 top-0 -bottom-[25vh] z-40 overflow-y-auto overscroll-contain bg-page"
         style={{
+          // Opaque page background, no backdrop-filter: blurring under an animating clip-path stutters on mobile
           clipPath: open ? `circle(150% at ${origin.x} ${origin.y})` : `circle(0px at ${origin.x} ${origin.y})`,
           transition: `clip-path ${open ? 0.9 : 0.6}s ${EASE}`,
+          willChange: "clip-path",
         }}
       >
+        {/* Fades content out under the floating header when the menu scrolls */}
+        <div aria-hidden="true" className="pointer-events-none sticky top-0 z-10 -mb-24 h-24 bg-gradient-to-b from-page via-page/85 to-transparent" />
 
-        <div className="relative min-h-full max-w-[1500px] mx-auto px-6 md:px-14 pt-28 md:pt-32 pb-10 grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-20">
+        <div className="relative min-h-dvh max-w-[1500px] mx-auto px-6 md:px-14 pt-28 md:pt-32 pb-10 grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-20">
           {/* Sections */}
           <nav aria-label={t.nav.primary} className="flex flex-col justify-center">
             <ul className="space-y-1 md:space-y-2">
@@ -301,6 +310,9 @@ export default function Navbar() {
             </div>
           </div>
         </div>
+        {/* The overlay runs 25vh past the bottom edge so pulling past the end (or the mobile toolbar collapsing)
+            never uncovers the page; a matching spacer at the end keeps the last row reachable */}
+        <div aria-hidden="true" className="h-[25vh]" />
       </div>
     </>
   );
