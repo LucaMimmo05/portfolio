@@ -12,7 +12,9 @@ const onest = Onest({ subsets: ["latin"], weight: ["600"] });
  * Used on the home cards so every project reads as a consistent, compact tile.
  */
 export default function ProjectCover({ projectKey, title, lang = "it", variant = "full" }: { projectKey: ProjectKey; title: string; lang?: "it" | "en"; variant?: "full" | "mark" }) {
-  const base = "relative aspect-[16/10] w-full overflow-hidden rounded-[22px] md:rounded-[28px]";
+  const base = "relative aspect-[16/10] w-full overflow-hidden rounded-2xl md:rounded-xl";
+  // Dark covers keep real white text whatever the site palette is
+  const onDark = { ["--color-white" as string]: "#ffffff" } as React.CSSProperties;
 
   // Small thumbnail: just the brand mark on the brand colour, readable at any size
   if (variant === "mark") {
@@ -33,7 +35,7 @@ export default function ProjectCover({ projectKey, title, lang = "it", variant =
     // dashboard in a window frame. Sizes use container units so the tile scales as one image.
     const copy = lang === "en" ? ["Your dev work,", "in one place."] : ["Il tuo lavoro da dev,", "in un unico posto."];
     return (
-      <div className={`${base} ${onest.className} @container`} style={{ background: "#0d1526" }}>
+      <div className={`${base} ${onest.className} @container`} style={{ ...onDark, background: "#0d1526" }}>
         <div
           className="absolute inset-0"
           style={{ background: "radial-gradient(ellipse 60% 90% at 0% 0%, rgba(59,130,246,0.26), transparent 60%), radial-gradient(ellipse 45% 70% at 100% 100%, rgba(57,211,83,0.08), transparent 60%)" }}
@@ -42,7 +44,7 @@ export default function ProjectCover({ projectKey, title, lang = "it", variant =
 
         <div className="absolute inset-y-0 left-[7%] w-[40%] flex flex-col justify-center">
           <Image src="/work/devhub/logo.svg" alt={`${title} logo`} width={175} height={35} className="w-[62%] h-auto" />
-          <p className="mt-[5cqw] font-semibold leading-[1.12] tracking-[-0.02em] text-white" style={{ fontSize: "4.4cqw" }}>
+          <p className="mt-[5cqw] font-medium leading-[1.12] tracking-[-0.02em] text-white" style={{ fontSize: "4.4cqw" }}>
             {copy[0]}
             <br />
             <span className="text-[#3B82F6]">{copy[1]}</span>
@@ -69,7 +71,7 @@ export default function ProjectCover({ projectKey, title, lang = "it", variant =
       { name: "Dragon", style: "right-[30%] bottom-[8%] w-[7%] rotate-[-10deg]" },
     ];
     return (
-      <div className={base} style={{ background: "radial-gradient(70% 80% at 50% 40%, #5a82d6, #3f63b8 60%, #2f4e98)" }}>
+      <div className={base} style={{ ...onDark, background: "radial-gradient(70% 80% at 50% 40%, #5a82d6, #3f63b8 60%, #2f4e98)" }}>
         {types.map((type) => (
           <Image
             key={type.name}
@@ -84,7 +86,7 @@ export default function ProjectCover({ projectKey, title, lang = "it", variant =
         <div className="absolute inset-0 flex items-center justify-center gap-[4%] px-[8%]">
           <Image src="/work/pokemon-app/cover/pokeball.webp" alt="" width={900} height={900} aria-hidden="true" className="w-[30%] h-auto drop-shadow-[0_18px_30px_rgba(0,0,0,0.35)]" />
           <div className="flex flex-col">
-            <span className="font-semibold tracking-[-0.03em] text-white leading-none" style={{ fontSize: "clamp(1.6rem, 4.4vw, 3.6rem)" }}>
+            <span className="font-medium tracking-[-0.03em] text-white leading-none" style={{ fontSize: "clamp(1.6rem, 4.4vw, 3.6rem)" }}>
               Pokezone
             </span>
             <span className="mt-2 text-[11px] md:text-sm font-medium text-white/75">Angular · PokéAPI</span>

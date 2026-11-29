@@ -11,7 +11,7 @@ export default function AppleIcon() {
         <div
           style={{
             width: 150, height: 150, borderRadius: 150, display: "flex", alignItems: "center", justifyContent: "center",
-            background: "#10242f", border: "5px solid #19506c", color: "#7dd3fc", fontSize: 58, fontWeight: 700, letterSpacing: -2,
+            background: "#0f1f15", border: "5px solid #2f5a3d", color: "#b7d8c1", fontSize: 58, fontWeight: 700, letterSpacing: -2,
           }}
         >
           LM

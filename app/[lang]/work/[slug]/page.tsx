@@ -46,7 +46,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/work/[s
     <>
       <JsonLd data={projectJsonLd(lang, project, description)} />
       <Navbar />
-      <main className="relative min-h-screen bg-[#080808] overflow-x-hidden">
+      <main className="relative min-h-screen bg-page overflow-x-hidden">
         {/* No global cap: the hero spans the screen, every other section sets its own width */}
         <div>
           <ProjectContent

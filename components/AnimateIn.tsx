@@ -13,12 +13,12 @@ interface Props {
 }
 
 const hidden: Record<Variant, string> = {
-  up: "opacity-0 translate-y-8 blur-[6px]",
-  fade: "opacity-0 blur-[4px]",
-  scale: "opacity-0 scale-[0.96] blur-[6px]",
+  up: "opacity-0 translate-y-4",
+  fade: "opacity-0",
+  scale: "opacity-0 translate-y-4",
 };
 
-/** Reveals its children once they scroll into view: rises, fades and comes into focus. */
+/** Reveals its children once they scroll into view with a short fade and rise. */
 export default function AnimateIn({ children, className = "", delay = 0, threshold = 0.12, variant = "up" }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -43,8 +43,8 @@ export default function AnimateIn({ children, className = "", delay = 0, thresho
     <div
       ref={ref}
       style={{ transitionDelay: visible ? `${delay}ms` : "0ms" }}
-      className={`reveal transition-[opacity,transform,filter] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        visible ? "opacity-100 translate-y-0 scale-100 blur-0" : hidden[variant]
+      className={`reveal transition-[opacity,transform] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        visible ? "opacity-100 translate-y-0" : hidden[variant]
       } ${className}`}
     >
       {children}

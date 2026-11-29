@@ -18,13 +18,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <>
       <JsonLd data={homeJsonLd(lang)} />
       <Navbar />
-      <main className="relative min-h-screen bg-[#080808] overflow-x-hidden">
+      <main className="relative min-h-screen bg-page overflow-x-hidden">
         {/* No global cap: the hero spans the screen, every other section sets its own width */}
         <div>
           <Hero />
           <Marquee />
           <Work />
-          <Marquee />
           <About />
           <Experience />
           <Contact />

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Geist } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { LangProvider } from "@/context/LangContext";
 import { ScrollProgress } from "@/components/motion";
@@ -10,13 +10,14 @@ import { alternatesFor, hasLocale, localePath, locales, ogLocale, site, siteUrl 
 import "../globals.css";
 
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
 export const viewport: Viewport = {
-  themeColor: "#080808",
+  themeColor: "#0d0c0b",
   colorScheme: "dark",
 };
 
@@ -73,8 +74,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!hasLocale(lang)) notFound();
 
   return (
-    <html lang={lang} className={geist.variable}>
-      <body className="min-h-screen bg-[#080808] text-white antialiased">
+    <html lang={lang} className={`${geist.variable} ${geistMono.variable}`}>
+      <body className="min-h-screen bg-page text-white antialiased">
         <JsonLd data={personJsonLd(lang)} />
         <ScrollProgress />
         <LangProvider lang={lang}>{children}</LangProvider>

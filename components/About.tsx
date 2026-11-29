@@ -1,8 +1,8 @@
 "use client";
 import { useLang } from "@/context/LangContext";
 import AnimateIn from "@/components/AnimateIn";
-import { Pill, icons } from "@/components/ui";
-import { RevealWords, trackPointer } from "@/components/motion";
+import { Pill } from "@/components/ui";
+import { RevealWords } from "@/components/motion";
 
 export default function About() {
   const { t } = useLang();
@@ -14,7 +14,7 @@ export default function About() {
           <h2 className="mt-6 font-medium text-white leading-[1.04] tracking-[-0.03em]" style={{ fontSize: "clamp(2.2rem, 4.6vw, 3.8rem)" }}>
             <RevealWords text={t.about.h1} />
             <br />
-            <RevealWords text={t.about.h2} className="text-white/40" delay={200} />
+            <RevealWords text={t.about.h2} className="text-white/60" delay={200} />
           </h2>
         </AnimateIn>
 
@@ -24,21 +24,13 @@ export default function About() {
             <p className="text-white/55 text-lg leading-relaxed [text-wrap:pretty]">{t.about.p2}</p>
           </div>
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {t.about.facts.map((item, i) => (
+            {t.about.facts.map((item) => (
               <div
                 key={item.label}
-                onPointerMove={trackPointer}
-                className="spotlight group rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5 flex items-start gap-4 hover:border-[#38bdf8]/25 hover:bg-white/[0.035] transition-colors duration-300"
+                className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5"
               >
-                <div className="shrink-0 w-10 h-10 rounded-xl border border-[#38bdf8]/20 bg-gradient-to-br from-[#38bdf8]/20 to-[#38bdf8]/5 flex items-center justify-center text-[#7dd3fc]">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    {icons[i % icons.length]}
-                  </svg>
-                </div>
-                <div>
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-white/40 mb-1.5">{item.label}</p>
-                  <p className="text-[15px] font-medium text-white/85">{item.value}</p>
-                </div>
+                <p className="font-mono text-xs text-white/60 mb-2">{item.label}</p>
+                <p className="text-[15px] font-medium text-white/85">{item.value}</p>
               </div>
             ))}
           </div>
