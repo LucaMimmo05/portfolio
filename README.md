@@ -1,66 +1,54 @@
 # lucamimmo.dev
 
-Personal portfolio built with Next.js, TypeScript, and Tailwind CSS v4.
+Personal portfolio built with Next.js and TypeScript. The site is in Italian.
 
 ## Stack
 
 - **Framework** - Next.js 16 (App Router)
 - **Language** - TypeScript
-- **Styling** - Tailwind CSS v4
-- **Font** - Geist Sans
+- **Styling** - plain CSS in `app/globals.css`
+- **Fonts** - Red Hat Display (titles), Red Hat Text (body), via `next/font`
 - **Deployment** - Vercel
 
 ## Features
 
-- Dark design with a sky blue accent, glowing "stage" panels and per-section widths that hold up on large screens
-- IT / EN localized routes (`/` Italian, `/en` English) with hreflang, choice remembered via cookie
-- Case study pages (`/work/[slug]`): context, role, decisions, highlights, a desktop/tablet/mobile showcase and a click-to-zoom gallery
-- Brand covers for each project built in code (logo, colours and type of each product)
-- Motion: scroll reveals, word-by-word headings, cursor spotlight on cards, scroll progress bar and a navbar that hides on scroll; all off under `prefers-reduced-motion`
-- Downloadable CV in Italian or English (`public/cv/`)
-- SEO: per-page metadata, canonical URLs, Open Graph/Twitter cards with generated images, JSON-LD (Person, WebSite, projects), `sitemap.xml`, `robots.txt`, web manifest
-- Contact form via [Resend](https://resend.com) (`/api/contact`) with honeypot, minimum fill time, length/email validation, same-origin check and a per-IP rate limit
+- One liquid background behind every page, drawn on a small 2D canvas (no WebGL). Each section states its colour with `data-liquid` and the colours mix in between
+- Opening, only when the site is first loaded on the homepage
+- Project carousel: drag, arrows, dots or keyboard. The chosen screen grows into its case study (React `<ViewTransition>`, experimental in Next.js)
+- Case studies on their own pages (`/work/[slug]`) with enlargeable screenshots
+- Everything rests under `prefers-reduced-motion`
+- SEO: per-page metadata, canonical URLs, generated share images, JSON-LD, `sitemap.xml`, `robots.txt`, web manifest
+- Contact form via [Resend](https://resend.com) (`/api/contact`) with honeypot, minimum fill time, validation, same-origin check and a per-IP rate limit
+- Addresses of the old two-language site (`/en/...`, `/it/...`) redirect to the Italian page
 - Vercel Web Analytics
 
-## Project Structure
+## Project structure
 
 ```
-proxy.ts                  # Locale routing (/ -> it, /en -> en)
 app/
-  [lang]/layout.tsx       # Root layout, site metadata, scroll progress
-  [lang]/page.tsx         # Homepage
-  [lang]/work/[slug]/     # Case study pages + OG images
+  layout.tsx              # Fonts, metadata, background, bar and footer
+  page.tsx                # Homepage
+  work/[slug]/            # Case studies + share images
   api/contact/route.ts    # Contact form endpoint
-  sitemap.ts, robots.ts, manifest.ts, icon.svg, apple-icon.tsx
-  globals.css             # Keyframes, spotlight, reduced-motion rules
-components/
-  Navbar, Hero, Marquee, Work, About, Experience, Contact, Footer
-  ProjectContent.tsx      # Case study layout (gallery, lightbox, devices)
-  ProjectCover.tsx        # Brand covers used on the home cards
-  CvDownload.tsx          # Language select + CV download
-  ui.tsx                  # Shared pieces: stage background, Pill, BrowserFrame
-  motion.tsx              # RevealWords, Spotlight, ScrollProgress
-  AnimateIn.tsx           # Scroll reveal wrapper
-context/LangContext.tsx   # i18n context
+  globals.css             # All the styles
+components/               # One file per section, plus Background, Navbar, Opening, CaseStudy, Screens
 lib/
-  translations.ts         # EN + IT copy (incl. SEO and case studies)
-  site.ts                 # Site URL, socials, locale helpers
-  jsonld.tsx              # Structured data
-  og.tsx                  # Open Graph image templates
-data/projects.ts          # Projects: order, links, screenshots, device shots
-public/
-  work/<slug>/            # Screenshots (WebP, 3x), logos and cover assets
-  cv/                     # CV PDFs
-assets/fonts/             # Geist fonts for OG images (OFL)
+  texts.ts                # Every text on the site
+  liquid.ts               # Background and footer name drawing
+  site.ts                 # Site URL, contacts, sections
+  jsonld.tsx, og.tsx      # Structured data, share images
+data/                     # Projects, skills, technology logos
+public/img/               # Project screens and the frames of the Blender object
+design/homepage/          # The HTML prototype the site comes from, with its design notes
+design/vecchio-sito/      # Components of the previous version, not used
 ```
 
 ## Adding a project
 
-1. Add an entry to `data/projects.ts` (slug, key, links, `images`, optional `devices`).
-2. Add the matching copy under `projects.<key>` in both languages in `lib/translations.ts`; `gallery` captions follow the order of `images`.
-3. Add a cover branch in `components/ProjectCover.tsx`.
-
-Screenshots are served as-is (`unoptimized`), so export them as WebP at 16:10.
+1. Add an entry to `data/projects.ts` (slug, links, tags, colours, image prefix).
+2. Add its texts under `projects.<key>` in `lib/texts.ts`; `gallery` follows the order of the screens.
+3. Add the images: `public/img/f-*.webp` (carousel), `h-*.webp` (mark), `c/*.webp` (case study).
+4. The carousel is designed for three projects.
 
 ## Getting Started
 

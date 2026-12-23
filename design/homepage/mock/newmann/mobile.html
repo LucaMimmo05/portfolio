@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Newmann, dashboard mobile</title>
+<meta name="viewport" content="width=device-width">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+:root{--bg:#181818;--card:#232323;--row:#2f2f2f;--line:#363636;--text:#e5e5e5;--sub:#a0a0a0;--mute:#757575;--teal:#2fb3b5;--teal-dim:#27989b;--tile:#243b3c;--chip:#2e4245}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:400 15px/20px "Space Grotesk",sans-serif;letter-spacing:0;overflow:hidden;position:relative}
+svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+h1{font:600 28px/34px Raleway,sans-serif;letter-spacing:0}
+h2{font-weight:600;font-size:20px;line-height:24px}
+.logo{display:block;filter:url(#white)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 10px #0004}
+.stat{display:flex;align-items:center}
+.tile{background:var(--tile);color:var(--teal);border-radius:11px;display:grid;place-items:center;flex:none}
+.stat span{display:block;color:var(--sub);font-size:14px;line-height:18px;white-space:nowrap}
+.stat b{display:block;font-size:24px;line-height:27px;font-weight:700}
+.panel{display:flex;flex-direction:column}
+.panel h2{border-bottom:1px solid var(--line)}
+.cols{display:flex;justify-content:space-between;color:var(--sub)}
+.rows{list-style:none;display:grid;gap:5px;flex:1;grid-auto-rows:1fr}
+.rows li{display:flex;align-items:center;gap:8px;background:var(--row);border-radius:8px;padding:0 10px 0 11px;min-width:0}
+.rows li.l{padding-left:8px}
+.rows li>svg{color:#b4b4b4;margin-left:auto}
+.rows .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chip{background:var(--chip);color:var(--teal);font-weight:500;border-radius:6px;padding:0 12px;line-height:30px;white-space:nowrap}
+.rows .t+.chip{margin-left:auto}
+.rows .chip+svg{margin-left:auto}.rows .t+.chip+svg{margin-left:0}
+.blue{background:#2d5bab;color:#fff}.red{background:#fa4d33;color:#fff}
+.more{display:flex;align-items:center;gap:9px;color:var(--teal-dim)}
+.avatar{border-radius:50%;background:#7a24a0;border:1px solid #444;color:#fff;display:grid;place-items:center;font-family:Roboto,Arial,sans-serif;letter-spacing:0}
+/* schermo da telefono intero: 500x750, e 500x513 per i telefoni corti */
+body{width:500px;height:100vh;padding:0 20px;font-size:14px}
+header{height:74px;display:flex;align-items:center;color:#858585}
+.avatar{width:38px;height:38px;font-size:19px;margin:0 26px}
+header .bell{margin:0 26px 0 auto}
+h1{font-size:25px;line-height:30px;margin-top:4px}
+.stats{display:flex;gap:12px;margin:14px 0}
+.stat{height:64px;padding:0 11px;gap:12px;flex:1}.tile{width:42px;height:42px;border-radius:10px}
+.stat span{font-size:13px}.stat b{font-size:20px;line-height:24px}
+.panel{height:532px;padding:16px}
+.panel h2{font-size:18px;padding-bottom:12px}.cols{padding:11px 0 9px}.more{padding-top:13px}
+.chip{line-height:27px;padding:0 11px}
+@media(max-height:600px){header{height:62px}h1{margin-top:0}.stats{margin:10px 0 12px}.stat{height:58px}.tile{width:38px;height:38px}.panel{height:325px;padding:14px 16px}.rows li:nth-child(3),.rows li:nth-child(4),.rows li:nth-child(6),.rows li:nth-child(7){display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="white" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="1 1 1 .14"/><feFuncG type="table" tableValues="1 1 1 .14"/><feFuncB type="table" tableValues="1 1 1 .14"/></feComponentTransfer></filter>
+<symbol id="dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r=".6" fill="currentColor"/></symbol>
+<symbol id="draft" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4M2 6h4M2 10h4M2 14h4M2 18h4"/><path d="M21.4 5.6a2.1 2.1 0 0 0-3-3l-5 5a2 2 0 0 0-.5.9l-.8 2.8a.5.5 0 0 0 .6.6l2.8-.8a2 2 0 0 0 .9-.5z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 3H3a1 1 0 0 0-1 1v17l4-3h15a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1z"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5a9 9 0 0 1 18 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3M21 16v2a4 4 0 0 1-4 4h-4"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M9.7 4.1a2.34 2.34 0 0 1 4.6 0 2.34 2.34 0 0 0 3.3 1.9 2.34 2.34 0 0 1 2.4 4 2.34 2.34 0 0 0 0 4 2.34 2.34 0 0 1-2.4 4 2.34 2.34 0 0 0-3.3 1.9 2.34 2.34 0 0 1-4.6 0A2.34 2.34 0 0 0 6.400 18a2.34 2.34 0 0 1-2.400-4 2.34 2.34 0 0 0 0-4 2.34 2.34 0 0 1 2.400-4 2.34 2.34 0 0 0 3.300-1.900"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M11 3v8l3-2.500 3 2.500V3"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M10.300 21a2 2 0 0 0 3.400 0M3.300 15.300A1 1 0 0 0 4 17h16a1 1 0 0 0 .7-1.700C19.400 14 18 12.500 18 8A6 6 0 0 0 6 8c0 4.500-1.400 6-2.700 7.300"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M6.300 17.700l-1.400 1.400M19.100 4.900l-1.400 1.400"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M6 17V6h11M6 6l13 13"/></symbol>
+<symbol id="google" viewBox="0 0 48 48"><g stroke="none"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></g></symbol>
+</defs></svg>
+<header><img class="logo" src="../../../../public/work/newmann/logo-octopus.webp" alt="Newmann" width="48"><svg width="22" height="22" class="bell" aria-hidden="true"><use href="#bell"/></svg><svg width="22" height="22" aria-hidden="true"><use href="#sun"/></svg><div class="avatar">L</div><svg width="24" height="24" aria-hidden="true"><use href="#menu"/></svg></header>
+<h1>Dashboard</h1>
+<div class="stats">
+<div class="card stat"><div class="tile"><svg width="21" height="21" aria-hidden="true"><use href="#tag"/></svg></div><div><span>Etichette</span><b>13</b></div></div>
+<div class="card stat"><div class="tile"><svg width="21" height="21" aria-hidden="true"><use href="#draft"/></svg></div><div><span>Bozze automatiche</span><b>5</b></div></div>
+</div>
+<section class="card panel "><h2>Etichette</h2><div class="cols"><span>Titolo</span></div>
+<ul class="rows">
+<li class="l"><span class="chip">Fatture</span><svg width="16" height="16" aria-hidden="true"><use href="#right"/></svg></li>
+<li class="l"><span class="chip">Preventivi</span><svg width="16" height="16" aria-hidden="true"><use href="#right"/></svg></li>
+<li class="l"><span class="chip">Clienti</span><svg width="16" height="16" aria-hidden="true"><use href="#right"/></svg></li>
+<li class="l"><span class="chip">Supporto</span><svg width="16" height="16" aria-hidden="true"><use href="#right"/></svg></li>
+<li class="l"><span class="chip blue">Luca</span><svg width="16" height="16" aria-hidden="true"><use href="#right"/></svg></li>
+<li class="l"><span class="chip" style="background:#444;color:#eee">Dazn</span><svg width="16" height="16" aria-hidden="true"><use href="#right"/></svg></li>
+<li class="l"><span class="chip">To reply</span><svg width="16" height="16" aria-hidden="true"><use href="#right"/></svg></li>
+<li class="l"><span class="chip red">Freelancer</span><svg width="16" height="16" aria-hidden="true"><use href="#right"/></svg></li>
+</ul>
+<div class="more"><svg width="16" height="16" aria-hidden="true"><use href="#out"/></svg>Gestisci etichette</div></section>
+
+</body>
+</html>

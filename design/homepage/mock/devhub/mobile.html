@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><title>DevHub, Home (mobile)</title>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cousine&family=Noto+Sans:wght@400;700&display=block">
+<style>
+:root{--bg:oklch(.18 .03 260);--fg:oklch(.92 .01 260);--card:oklch(.21 .03 260);--primary:oklch(.55 .2 265);--muted:oklch(.23 .02 260);--mfg:oklch(.75 .02 255);--border:oklch(.28 .02 260);--sidebar:oklch(.2 .03 260);--accent:oklch(.27 .04 260);--red:#ff6467;--amber:#ffb900;--yellow:#fdc700;--green:#00d492}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.35 "Noto Sans",sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+ul{list-style:none}
+.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.row{display:flex;align-items:center}
+.p{color:var(--primary)}.r{color:var(--red)}.a{color:var(--amber)}.m{color:var(--mfg)}
+.btn{display:flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:12px;border:1px solid rgb(255 255 255/.1);background:rgb(255 255 255/.04);white-space:nowrap}
+.btn.pri{background:var(--primary);border-color:transparent;color:oklch(.98 .01 260);box-shadow:0 1px 3px oklch(.55 .2 265/.25)}
+.hero{position:relative;overflow:hidden;border-radius:20px;border:1px solid oklch(.28 .02 260/.8);background:radial-gradient(ellipse 60% 90% at 0 0,rgb(59 130 246/.2),transparent 60%),radial-gradient(ellipse 40% 70% at 100% 100%,rgb(57 211 83/.07),transparent 60%),#0d1526}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(255 255 255/.03) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.03) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:linear-gradient(to right,#000,transparent 75%);mask-image:linear-gradient(to right,#000,transparent 75%)}
+.hero>*{position:relative}
+.date{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mfg);line-height:18px}
+h1{font-weight:700;letter-spacing:-.025em}
+h1 b{font-weight:700}
+.stats{display:grid;gap:1px;border:1px solid rgb(255 255 255/.1);background:rgb(255 255 255/.07);border-radius:16px;overflow:hidden}
+.stats div{background:#0f1729}
+.stats b{display:block;font-weight:700;letter-spacing:-.02em;line-height:1}
+.stats span{display:block;font-size:13px;color:var(--mfg);line-height:18px;white-space:nowrap}
+.bar{height:6px;border-radius:9px;background:var(--muted);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--primary)}
+.week{background:rgb(255 255 255/.06)}
+.week i{width:27%;background:linear-gradient(to right in oklab,var(--primary),var(--green))}
+/* schermo da telefono intero: 500x750, e 500x513 per i telefoni corti */
+body{width:500px;height:100vh;font-size:14px}
+header{height:56px;border-bottom:1px solid var(--border);padding:0 16px 0 18px;gap:8px}
+header h2{font-size:16px;font-weight:700;flex:1;margin-left:6px}
+.sq{width:36px;height:34px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--border);background:oklch(.23 .02 260/.4);color:var(--mfg)}
+.sq.pri{width:42px;background:var(--primary);border:0;color:#fff}.sq.pri .i{width:18px;height:18px}
+.hero{margin:16px 16px 0;padding:24px 20px 25px}
+h1{font-size:31px;line-height:38px;margin-top:4px;white-space:nowrap}
+.sum{text-wrap:balance;font-size:14px;line-height:22px;color:var(--mfg);margin-top:4px}.sum span:not([class]){color:var(--fg)}
+.acts{gap:8px;margin-top:16px}.acts .btn{height:37px}
+.stats{grid-template-columns:repeat(4,1fr);margin-top:20px}.stats div{padding:12px 13px 9px}.stats b{font-size:24px}.stats span{margin-top:5px;font-size:13px}
+.wk{justify-content:space-between;font-size:13px;color:var(--mfg);margin:17px 0 8px;line-height:18px}.wk b{color:var(--fg);font-weight:700}
+.next{position:relative;overflow:hidden;border:1px solid oklch(.55 .2 265/.28);border-radius:16px;padding:13px 17px;background:radial-gradient(circle at 100% 0,oklch(.55 .2 265/.12),transparent 130px),linear-gradient(to bottom right,oklch(.55 .2 265/.09),oklch(.21 .03 260/.6) 50%)}
+.next .up{font-size:13px;letter-spacing:.12em;text-transform:uppercase;line-height:18px;gap:9px}
+.next .up i{width:7px;height:7px;border-radius:9px;background:var(--primary)}
+.next h3{font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.meta{font-size:14px;gap:15px;color:var(--mfg);margin-top:5px}.meta span{gap:6px}
+.meta .btn{margin-left:auto;height:34px;font-size:14px;padding:0 13px;gap:7px}
+.card{border:1px solid var(--border);border-radius:16px;background:oklch(.21 .03 260/.6);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.ch{height:42px;flex:none;padding:0 16px;border-bottom:1px solid oklch(.28 .02 260/.6);justify-content:space-between}
+.ch h3{font-size:15px;font-weight:700}.ch h3 small{font-size:14px;font-weight:400;color:var(--mfg);margin-left:6px}
+.ch a{font-size:14px;color:var(--mfg);gap:6px}.ch .i{width:14px;height:14px}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:8px 10px 0}
+.strip li{height:56px;border-radius:12px;background:oklch(.23 .02 260/.3);text-align:center;font-size:13px;line-height:17px;padding-top:4px;color:var(--mfg)}
+.strip b{display:block;font-size:14px;font-weight:700;color:var(--fg);line-height:17px}
+.strip li.on{background:oklch(.55 .2 265/.1);box-shadow:inset 0 0 0 1px oklch(.55 .2 265/.35)}.strip .on,.strip .on b{color:var(--primary)}
+.ds{display:flex;gap:3px;justify-content:center;align-items:center;height:6px;margin-top:5px}
+.ds i{width:6px;height:6px;border-radius:9px;background:var(--primary)}.ds .h{background:var(--red)}.ds .n{width:4px;height:4px;background:oklch(.75 .02 255/.25)}
+.next,.card{margin:16px 16px 0}.next h3{font-size:18px;line-height:26px}.meta{font-size:13px}.done{margin:10px 0 0 auto;width:max-content;height:34px;font-size:13px}
+.strip{padding:12px 10px}.strip li{height:60px;padding-top:6px}
+@media(max-height:600px){header{height:52px}.hero,.next{margin-top:12px}.hero{padding:19px 20px 21px}h1{margin-top:1px}.sum{margin-top:2px}.acts{margin-top:11px}.stats{margin-top:13px}.stats div{padding:10px 13px 7px}.wk{margin:11px 0 6px}.next{padding:15px 17px 17px}.done,.card{display:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+<symbol id="panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+<symbol id="folder-kanban" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/></symbol>
+<symbol id="signal" viewBox="0 0 24 24"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="list-plus" viewBox="0 0 24 24"><path d="M16 5H3"/><path d="M11 12H3"/><path d="M16 19H3"/><path d="M18 9v6"/><path d="M21 12h-6"/></symbol>
+<symbol id="file-plus-corner" viewBox="0 0 24 24"><path d="M11.35 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5.35"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M14 19h6"/><path d="M17 16v6"/></symbol>
+</svg>
+<header class="row"><span class="m"><svg class="i"><use href="#panel-left"/></svg></span><h2>Home</h2><span class="sq"><svg class="i"><use href="#search"/></svg></span><span class="sq pri"><svg class="i"><use href="#plus"/></svg></span></header>
+<section class="hero">
+ <p class="date">Monday 12 October</p>
+ <h1>Good evening, <b class="p">Luca</b>.</h1>
+ <p class="sum">You have <span>3 tasks due today</span>, <span class="r">2 overdue</span> and <span class="a">2 reviews waiting on GitHub</span>.</p>
+ <div class="acts row"><span class="btn pri"><svg class="i"><use href="#list-plus"/></svg>New task</span><span class="btn"><svg class="i"><use href="#file-plus-corner"/></svg>New note</span></div>
+ <div class="stats"><div><b class="p">3</b><span>Due today</span></div><div><b class="r">2</b><span>Overdue</span></div><div><b>2</b><span>In progress</span></div><div><b>5</b><span>Projects</span></div></div>
+ <p class="wk row"><span>Done this week</span><span><b>3</b> / 11</span></p>
+ <div class="bar week"><i></i></div>
+</section>
+<section class="next">
+   <p class="up row p"><i></i>Up next</p>
+   <h3>Handle invoice.payment_failed webhook</h3>
+   <div class="meta row"><span class="row"><svg class="i"><use href="#folder-kanban"/></svg>Billing service</span><span class="r">3d late</span><span class="row r"><svg class="i"><use href="#signal"/></svg>High</span><span class="p">In progress</span></div>
+  <span class="btn pri done"><svg class="i"><use href="#check"/></svg>Mark done</span></section>
+<section class="card"><div class="ch row"><h3>My tasks <small>12</small></h3><a class="row">All tasks <svg class="i"><use href="#arrow-right"/></svg></a></div>
+   <ul class="strip">
+    <li class="on">Today<b>12</b><span class="ds"><i></i><i class="h"></i><i></i></span></li>
+    <li>Tue<b>13</b><span class="ds"><i></i></span></li>
+    <li>Wed<b>14</b><span class="ds"><i class="n"></i></span></li>
+    <li>Thu<b>15</b><span class="ds"><i></i></span></li>
+    <li>Fri<b>16</b><span class="ds"><i></i></span></li>
+    <li>Sat<b>17</b><span class="ds"><i class="n"></i></span></li>
+    <li>Sun<b>18</b><span class="ds"><i class="n"></i></span></li>
+   </ul></section>
+</body></html>

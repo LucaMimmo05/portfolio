@@ -1,5 +1,5 @@
-import { translations, type Lang } from "@/lib/translations";
-import { absoluteUrl, localePath, site, siteUrl } from "@/lib/site";
+import { absoluteUrl, casePath, site, siteUrl } from "@/lib/site";
+import { texts as t } from "@/lib/texts";
 import type { Project } from "@/data/projects";
 
 export function JsonLd({ data }: { data: object }) {
@@ -15,9 +15,7 @@ const personId = `${siteUrl}/#person`;
 const websiteId = `${siteUrl}/#website`;
 
 /** Person + WebSite, emitted on every page from the root layout so the entity is always tied to software development. */
-export function personJsonLd(lang: Lang) {
-  const t = translations[lang];
-
+export function personJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -34,10 +32,7 @@ export function personJsonLd(lang: Lang) {
         disambiguatingDescription: t.seo.disambiguatingDescription,
         nationality: { "@type": "Country", name: "Italy" },
         address: { "@type": "PostalAddress", addressCountry: "IT" },
-        // Only finished programmes count as alumniOf; ongoing ones are not alumni yet
-        alumniOf: t.experience.edu
-          .filter((e) => !/present/i.test(e.period))
-          .map((e) => ({ "@type": "EducationalOrganization", name: e.school })),
+        alumniOf: t.experience.edu.map((e) => ({ "@type": "EducationalOrganization", name: e.name })),
         knowsAbout: [
           "Web development", "React", "Next.js", "TypeScript", "JavaScript", "Angular", "Vue",
           "Java", "Spring Boot", "Quarkus", "Node.js", "PostgreSQL", "MongoDB",
@@ -52,16 +47,15 @@ export function personJsonLd(lang: Lang) {
         url: siteUrl,
         name: site.name,
         description: t.seo.description,
-        inLanguage: ["en", "it"],
+        inLanguage: "it",
         publisher: { "@id": personId },
       },
     ],
   };
 }
 
-export function homeJsonLd(lang: Lang) {
-  const t = translations[lang];
-  const url = absoluteUrl(localePath(lang));
+export function homeJsonLd() {
+  const url = siteUrl;
 
   return {
     "@context": "https://schema.org",
@@ -69,17 +63,16 @@ export function homeJsonLd(lang: Lang) {
     "@id": `${url}#profile`,
     url,
     name: t.seo.title,
-    inLanguage: lang,
+    inLanguage: "it",
     isPartOf: { "@id": websiteId },
     mainEntity: { "@id": personId },
   };
 }
 
-export function projectJsonLd(lang: Lang, project: Project, description: string) {
-  const t = translations[lang];
-  const url = absoluteUrl(localePath(lang, `/work/${project.slug}`));
-  const repo = project.links?.find((l) => l.href.includes("github.com"));
-  const live = project.links?.find((l) => !l.href.includes("github.com"));
+export function projectJsonLd(project: Project, description: string) {
+  const url = absoluteUrl(casePath(project.slug));
+  const repo = project.links.find((l) => l.href.includes("github.com"));
+  const live = project.links.find((l) => !l.href.includes("github.com"));
 
   return {
     "@context": "https://schema.org",
@@ -90,7 +83,7 @@ export function projectJsonLd(lang: Lang, project: Project, description: string)
         name: project.title,
         description,
         url,
-        inLanguage: lang,
+        inLanguage: "it",
         dateCreated: project.year,
         keywords: project.tags.join(", "),
         programmingLanguage: project.tags,
@@ -101,8 +94,8 @@ export function projectJsonLd(lang: Lang, project: Project, description: string)
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: t.seo.home, item: absoluteUrl(localePath(lang)) },
-          { "@type": "ListItem", position: 2, name: t.work.label, item: `${absoluteUrl(localePath(lang))}#work` },
+          { "@type": "ListItem", position: 1, name: t.seo.home, item: siteUrl },
+          { "@type": "ListItem", position: 2, name: t.work.label, item: `${siteUrl}/#work` },
           { "@type": "ListItem", position: 3, name: project.title, item: url },
         ],
       },
