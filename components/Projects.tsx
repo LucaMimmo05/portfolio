@@ -126,7 +126,7 @@ export default function Projects() {
                 tabIndex={o ? -1 : 0}
                 draggable={false}
                 aria-label={`${o ? t.show : t.cta} ${q.title}`}
-                style={{ "--b": q.tint[1] } as React.CSSProperties}
+                style={{ "--b": q.tint[1], "--card": q.card } as React.CSSProperties}
                 onClick={(e) => {
                   if (drag.current.moved) e.preventDefault();
                   else if (o) {
@@ -135,8 +135,9 @@ export default function Projects() {
                   }
                 }}
               >
+                {/* On phones a screen is too small to read: there it shows the logo alone */}
                 <picture>
-                  <source media="(max-width:760px) and (orientation:portrait)" srcSet={`/img/f-${q.image}-m.webp`} />
+                  <source media="(max-width:760px) and (orientation:portrait)" srcSet={`/img/l-${q.image}.webp`} />
                   <img
                     src={`/img/f-${q.image}.webp`}
                     srcSet={`/img/f-${q.image}-s.webp 1200w, /img/f-${q.image}.webp 2400w, /img/f-${q.image}-l.webp 3600w`}
@@ -149,7 +150,6 @@ export default function Projects() {
                     alt=""
                   />
                 </picture>
-                <img className="b" src={`/img/f-${q.image}-b.webp`} width="1200" height="1231" alt="" loading="lazy" decoding="async" draggable={false} />
               </Link>
             </ViewTransition>
           );

@@ -49,7 +49,7 @@ design/vecchio-sito/      # Components of the previous version, not used
 
 1. Add an entry to `data/projects.ts` (slug, links, tags, colours, image prefix).
 2. Add its texts under `projects.<key>` in `lib/texts/it.ts` and `lib/texts/en.ts`; `gallery` follows the order of the screens.
-3. Add the images: `public/img/f-*.webp` (carousel), `h-*.webp` (mark), `c/*.webp` (case study).
+3. Add the images: `public/img/f-*.webp` (carousel), `l-*.webp` (logo on a transparent background, carousel on phones), `h-*.webp` (mark), `c/*.webp` (case study).
 4. The carousel is designed for three projects.
 
 ## Getting Started

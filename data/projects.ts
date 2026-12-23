@@ -14,10 +14,12 @@ export type Project = {
   links: { kind: LinkKind; href: string }[];
   /** Host shown in the drawn browser bar. */
   host: string;
-  /** Prefix of its images: /img/f-<image>.webp (carousel), /img/h-<image>.webp (mark), /img/c/<image>-<n>.webp (screens). */
+  /** Prefix of its images: /img/f-<image>.webp (carousel), /img/l-<image>.webp (logo, carousel on phones), /img/h-<image>.webp (mark), /img/c/<image>-<n>.webp (screens). */
   image: string;
   /** The project's own colour, bright and dark: background, buttons, selection. */
   tint: readonly [bright: string, dark: string];
+  /** Background of the logo card shown on phones. */
+  card: string;
 };
 
 export const projects: Project[] = [
@@ -31,6 +33,7 @@ export const projects: Project[] = [
     host: "newmann.ai",
     image: "newmann",
     tint: ["#127a7c", "#0b4d50"],
+    card: "#f7f7f7",
   },
   {
     slug: "devhub",
@@ -46,6 +49,7 @@ export const projects: Project[] = [
     host: "devhub-fe.vercel.app",
     image: "devhub",
     tint: ["#1740b0", "#0f2a78"],
+    card: "#121924",
   },
   {
     slug: "pokemon-app",
@@ -60,6 +64,7 @@ export const projects: Project[] = [
     host: "pokezone-phi.vercel.app",
     image: "pokezone",
     tint: ["#c20002", "#7d0a10"],
+    card: "#c20002",
   },
 ];
 

@@ -915,14 +915,11 @@ section > h2,
 #work :focus-visible {
   outline-color: #fff;
 }
-/* telefono: scheda quasi a tutta larghezza, comandi su una riga; il link al sito resta nel caso studio */
-.pr .b {
-  display: none;
-}
+/* telefono: scheda con il solo logo, quasi a tutta larghezza, comandi su una riga; il link al sito resta nel caso studio */
 @media (max-width: 760px) and (orientation: portrait) {
   #work {
     --W: 88vw;
-    --ar: 0.6667;
+    --ar: 0.975;
     padding: clamp(90px, 11.5svh, 100px) 0 clamp(16px, 2.4svh, 28px);
   }
   #work > h2 {
@@ -970,16 +967,17 @@ section > h2,
   .pc .nxt {
     order: 3;
   }
-  @container (min-aspect-ratio:7/8) {
-    .pr {
-      --ar: 0.975;
-    }
-    .pr picture {
-      display: none;
-    }
-    .pr .b {
-      display: block;
-    }
+  .pr {
+    background: var(--card);
+  }
+  .pr img {
+    padding: 0 19%;
+    object-fit: contain;
+    object-position: 50%;
+  }
+  /* il testo che scorre sotto non deve confondersi con il selettore della lingua */
+  html:not(.top, .menu) .bar {
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
   }
 }
 @media (max-height: 600px) {
