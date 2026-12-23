@@ -1,5 +1,5 @@
 import { absoluteUrl, casePath, localePath, site, siteUrl } from "@/lib/site";
-import { getTexts, locales, type Lang } from "@/lib/texts";
+import { getTexts, locales, techName, type Lang } from "@/lib/texts";
 import type { Project } from "@/data/projects";
 
 export function JsonLd({ data }: { data: object }) {
@@ -74,6 +74,7 @@ export function homeJsonLd(lang: Lang) {
 export function projectJsonLd(lang: Lang, project: Project) {
   const t = getTexts(lang);
   const url = absoluteUrl(casePath(lang, project.slug));
+  const tags = project.tags.map((tag) => techName(t, tag));
   const repo = project.links.find((l) => l.href.includes("github.com"));
   const live = project.links.find((l) => !l.href.includes("github.com"));
 
@@ -88,8 +89,8 @@ export function projectJsonLd(lang: Lang, project: Project) {
         url,
         inLanguage: lang,
         dateCreated: project.year,
-        keywords: project.tags.join(", "),
-        programmingLanguage: project.tags,
+        keywords: tags.join(", "),
+        programmingLanguage: tags,
         author: { "@id": personId, "@type": "Person", name: site.name, url: siteUrl },
         ...(repo && { codeRepository: repo.href }),
         ...(live && { sameAs: live.href }),

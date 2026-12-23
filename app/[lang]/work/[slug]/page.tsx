@@ -4,7 +4,7 @@ import CaseStudy from "@/components/CaseStudy";
 import { getProject, projects } from "@/data/projects";
 import { JsonLd, projectJsonLd } from "@/lib/jsonld";
 import { alternatesFor, casePath, ogLocale, site } from "@/lib/site";
-import { getTexts, hasLocale } from "@/lib/texts";
+import { getTexts, hasLocale, techName } from "@/lib/texts";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug
   return {
     title: { absolute: title },
     description,
-    keywords: [project.title, ...project.tags, site.name],
+    keywords: [project.title, ...project.tags.map((tag) => techName(texts, tag)), site.name],
     alternates: alternatesFor(lang, `/work/${slug}`),
     openGraph: { type: "article", url: casePath(lang, slug), siteName: site.name, locale: ogLocale[lang], title, description },
     twitter: { card: "summary_large_image", title, description },

@@ -7,7 +7,7 @@ import { TechIcon } from "@/components/icons";
 import { linkLabel, projects, type Project } from "@/data/projects";
 import { hexToRgb } from "@/lib/liquid";
 import { casePath } from "@/lib/site";
-import { getTexts, type Lang } from "@/lib/texts";
+import { getTexts, techName, type Lang } from "@/lib/texts";
 
 const tintVars = ([bright, dark]: Project["tint"]) => ({ "--ca": bright, "--cb": dark }) as React.CSSProperties;
 
@@ -92,7 +92,7 @@ export default function CaseStudy({ lang, project }: { lang: Lang; project: Proj
             {project.tags.map((tag) => (
               <li key={tag}>
                 <TechIcon name={tag} />
-                {tag === "API REST" ? texts.skills.restApi : tag}
+                {techName(texts, tag)}
               </li>
             ))}
           </ul>
