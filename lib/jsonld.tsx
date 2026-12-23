@@ -1,5 +1,5 @@
-import { absoluteUrl, casePath, site, siteUrl } from "@/lib/site";
-import { texts as t } from "@/lib/texts";
+import { absoluteUrl, casePath, localePath, site, siteUrl } from "@/lib/site";
+import { getTexts, locales, techName, type Lang } from "@/lib/texts";
 import type { Project } from "@/data/projects";
 
 export function JsonLd({ data }: { data: object }) {
@@ -15,7 +15,8 @@ const personId = `${siteUrl}/#person`;
 const websiteId = `${siteUrl}/#website`;
 
 /** Person + WebSite, emitted on every page from the root layout so the entity is always tied to software development. */
-export function personJsonLd() {
+export function personJsonLd(lang: Lang) {
+  const t = getTexts(lang);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -47,15 +48,16 @@ export function personJsonLd() {
         url: siteUrl,
         name: site.name,
         description: t.seo.description,
-        inLanguage: "it",
+        inLanguage: locales,
         publisher: { "@id": personId },
       },
     ],
   };
 }
 
-export function homeJsonLd() {
-  const url = siteUrl;
+export function homeJsonLd(lang: Lang) {
+  const t = getTexts(lang);
+  const url = absoluteUrl(localePath(lang));
 
   return {
     "@context": "https://schema.org",
@@ -63,14 +65,16 @@ export function homeJsonLd() {
     "@id": `${url}#profile`,
     url,
     name: t.seo.title,
-    inLanguage: "it",
+    inLanguage: lang,
     isPartOf: { "@id": websiteId },
     mainEntity: { "@id": personId },
   };
 }
 
-export function projectJsonLd(project: Project, description: string) {
-  const url = absoluteUrl(casePath(project.slug));
+export function projectJsonLd(lang: Lang, project: Project) {
+  const t = getTexts(lang);
+  const url = absoluteUrl(casePath(lang, project.slug));
+  const tags = project.tags.map((tag) => techName(t, tag));
   const repo = project.links.find((l) => l.href.includes("github.com"));
   const live = project.links.find((l) => !l.href.includes("github.com"));
 
@@ -81,12 +85,12 @@ export function projectJsonLd(project: Project, description: string) {
         "@type": "SoftwareSourceCode",
         "@id": `${url}#project`,
         name: project.title,
-        description,
+        description: t.projects[project.key].overview,
         url,
-        inLanguage: "it",
+        inLanguage: lang,
         dateCreated: project.year,
-        keywords: project.tags.join(", "),
-        programmingLanguage: project.tags,
+        keywords: tags.join(", "),
+        programmingLanguage: tags,
         author: { "@id": personId, "@type": "Person", name: site.name, url: siteUrl },
         ...(repo && { codeRepository: repo.href }),
         ...(live && { sameAs: live.href }),
@@ -94,8 +98,8 @@ export function projectJsonLd(project: Project, description: string) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: t.seo.home, item: siteUrl },
-          { "@type": "ListItem", position: 2, name: t.work.label, item: `${siteUrl}/#work` },
+          { "@type": "ListItem", position: 1, name: t.seo.home, item: absoluteUrl(localePath(lang)) },
+          { "@type": "ListItem", position: 2, name: t.work.label, item: absoluteUrl(localePath(lang, "/#work")) },
           { "@type": "ListItem", position: 3, name: project.title, item: url },
         ],
       },

@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { texts } from "@/lib/texts";
+import { useTexts } from "@/lib/lang";
 
 type Status = "idle" | "sending" | "sent" | "error" | "limited";
 
 export default function ContactForm() {
-  const t = texts.contact;
+  const t = useTexts().contact;
   const [status, setStatus] = useState<Status>("idle");
   // Anti-spam, checked by the API: when the form appeared, and a field people never see
   const startedAt = useRef(0);

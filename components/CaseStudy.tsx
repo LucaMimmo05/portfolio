@@ -7,7 +7,7 @@ import { TechIcon } from "@/components/icons";
 import { linkLabel, projects, type Project } from "@/data/projects";
 import { hexToRgb } from "@/lib/liquid";
 import { casePath } from "@/lib/site";
-import { texts } from "@/lib/texts";
+import { getTexts, techName, type Lang } from "@/lib/texts";
 
 const tintVars = ([bright, dark]: Project["tint"]) => ({ "--ca": bright, "--cb": dark }) as React.CSSProperties;
 
@@ -18,7 +18,8 @@ function groundOf([bright, dark]: Project["tint"]) {
   return "#" + a.map((v, i) => Math.round(v + (b[i] - v) * 0.3).toString(16).padStart(2, "0")).join("");
 }
 
-export default function CaseStudy({ project }: { project: Project }) {
+export default function CaseStudy({ lang, project }: { lang: Lang; project: Project }) {
+  const texts = getTexts(lang);
   const t = texts.projectPage;
   const c = texts.projects[project.key];
   const index = projects.indexOf(project);
@@ -60,7 +61,7 @@ export default function CaseStudy({ project }: { project: Project }) {
             <div className="row">
               {project.links.map((l, i) => (
                 <a key={l.href} className={i ? "btn o" : "btn"} href={l.href}>
-                  {linkLabel(project, l.kind)}
+                  {linkLabel(texts, project, l.kind)}
                 </a>
               ))}
             </div>
@@ -91,7 +92,7 @@ export default function CaseStudy({ project }: { project: Project }) {
             {project.tags.map((tag) => (
               <li key={tag}>
                 <TechIcon name={tag} />
-                {tag}
+                {techName(texts, tag)}
               </li>
             ))}
           </ul>
@@ -153,7 +154,7 @@ export default function CaseStudy({ project }: { project: Project }) {
         <section className="nx tn" style={tintVars(next.tint)} data-liquid={next.tint[0]}>
           <p className="q">{t.nextProject}</p>
           <h2>{next.title}</h2>
-          <Link className="btn" href={casePath(next.slug)}>
+          <Link className="btn" href={casePath(lang, next.slug)}>
             {texts.work.cta}
           </Link>
         </section>

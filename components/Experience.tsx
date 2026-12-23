@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { TechIcon } from "@/components/icons";
 import { prefersStill } from "@/lib/motion";
-import { texts } from "@/lib/texts";
+import { useTexts } from "@/lib/lang";
+import type { Texts } from "@/lib/texts";
 
-const t = texts.experience;
 const WIDE = "(min-width:901px)";
 
 /**
@@ -13,6 +13,7 @@ const WIDE = "(min-width:901px)";
  * Narrow screens: cards that open with a tap, each on its own so the page doesn't jump.
  */
 export default function Experience() {
+  const t = useTexts().experience;
   const [current, setCurrent] = useState(0);
   const [opened, setOpened] = useState<readonly number[]>([0]);
   const [wide, setWide] = useState(true);
@@ -40,7 +41,7 @@ export default function Experience() {
     });
   };
 
-  const item = (entry: (typeof t.work | typeof t.edu)[number], i: number) => {
+  const item = (entry: (Texts["experience"]["work"] | Texts["experience"]["edu"])[number], i: number) => {
     const open = opened.includes(i);
     return (
       <li key={entry.name} className={[current === i && "on", open && "ap"].filter(Boolean).join(" ") || undefined}>

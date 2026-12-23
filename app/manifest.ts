@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
-import { texts } from "@/lib/texts";
+import { getTexts } from "@/lib/texts";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Luca Mimmo | Portfolio",
     short_name: "Luca Mimmo",
-    description: texts.seo.description,
+    description: getTexts("it").seo.description,
     start_url: "/",
     display: "standalone",
     background_color: "#0a0d14",
