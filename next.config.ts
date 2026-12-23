@@ -4,12 +4,16 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // A project's screen grows from the carousel into its case study
   experimental: { viewTransition: true },
-  // The site is Italian only: addresses from when it had two languages lead to the Italian page
+  // Italian lives at the root: its pages are built under /it (app/[lang]) and served without the prefix
+  async rewrites() {
+    return [{ source: "/:path((?!(?:it|en|_next|_vercel)(?:/|$)).*)", destination: "/it/:path" }];
+  },
+  // Share images keep their /it address, so only pages are listed
   async redirects() {
-    return ["/en", "/it"].flatMap((old) => [
-      { source: old, destination: "/", permanent: false },
-      { source: `${old}/:path*`, destination: "/:path*", permanent: false },
-    ]);
+    return [
+      { source: "/it", destination: "/", permanent: false },
+      { source: "/it/work/:slug", destination: "/work/:slug", permanent: false },
+    ];
   },
   async headers() {
     return [

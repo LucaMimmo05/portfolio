@@ -3,47 +3,54 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import LangSwitch from "@/components/LangSwitch";
 import { Arrow, Logo } from "@/components/icons";
 import { projects } from "@/data/projects";
-import { casePath, sections, site, type Section } from "@/lib/site";
-import { texts } from "@/lib/texts";
-
-const t = texts.nav;
+import { casePath, localePath, neutralPath, sections, site, type Section } from "@/lib/site";
+import { useLang, useTexts } from "@/lib/lang";
 
 export default function Navbar() {
-  const pathname = usePathname();
+  const pathname = neutralPath(usePathname());
   const slug = pathname.startsWith("/work/") ? pathname.split("/")[2] : null;
   return projects.some((p) => p.slug === slug) ? <CaseBar slug={slug!} /> : <SiteBar onHome={pathname === "/"} />;
 }
 
 /** Bar of the case studies: the three projects in the middle, close on the right. */
 function CaseBar({ slug }: { slug: string }) {
+  const lang = useLang();
+  const t = useTexts().nav;
   const current = projects.find((p) => p.slug === slug);
   return (
     <header className="cb" style={{ "--ca": current?.tint[0] } as React.CSSProperties}>
       <div>
-        <Link className="logo" href="/" aria-label={t.logoHome}>
+        <Link className="logo" href={localePath(lang)} aria-label={t.logoHome}>
           <Logo />
         </Link>
         <nav className="pj" aria-label={t.caseStudies}>
           {projects.map((p) => (
-            <Link key={p.slug} href={casePath(p.slug)} aria-current={p.slug === slug ? "page" : undefined}>
+            <Link key={p.slug} href={casePath(lang, p.slug)} aria-current={p.slug === slug ? "page" : undefined}>
               {p.title}
             </Link>
           ))}
         </nav>
-        <Link className="mb x" href="/#work" aria-label={t.closeCase}>
-          <span className="tx" aria-hidden="true">
-            {t.close}
-          </span>
-          <span className="ic" aria-hidden="true" />
-        </Link>
+        <div className="rt">
+          <LangSwitch />
+          <Link className="mb x" href={localePath(lang, "/#work")} aria-label={t.closeCase}>
+            <span className="tx" aria-hidden="true">
+              {t.close}
+            </span>
+            <span className="ic" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </header>
   );
 }
 
 function SiteBar({ onHome }: { onHome: boolean }) {
+  const lang = useLang();
+  const texts = useTexts();
+  const t = texts.nav;
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<Section | null>(null);
   const [hovered, setHovered] = useState<Section | null>(null);
@@ -173,7 +180,7 @@ function SiteBar({ onHome }: { onHome: boolean }) {
     <>
       <header ref={header}>
         <div className="bar">
-          <Link className="logo" href={onHome ? "/#top" : "/"} onClick={close} aria-label={t.logoTop}>
+          <Link className="logo" href={localePath(lang, onHome ? "/#top" : "/")} onClick={close} aria-label={t.logoTop}>
             <Logo />
           </Link>
           <nav ref={island} className="isl" aria-label={t.sections} onPointerLeave={() => setHovered(null)}>
@@ -181,7 +188,7 @@ function SiteBar({ onHome }: { onHome: boolean }) {
             {sections.map((id) => (
               <Link
                 key={id}
-                href={`/#${id}`}
+                href={localePath(lang, `/#${id}`)}
                 data-id={id}
                 className={lit === id ? "lit" : undefined}
                 aria-current={active === id ? "true" : undefined}
@@ -193,23 +200,26 @@ function SiteBar({ onHome }: { onHome: boolean }) {
               </Link>
             ))}
           </nav>
-          <button
-            ref={button}
-            className="mb"
-            type="button"
-            aria-expanded={open}
-            aria-controls="menu"
-            aria-label={open ? t.closeMenu : t.openMenu}
-            onClick={() => setOpen((o) => !o)}
-          >
-            <span className="tx" aria-hidden="true">
-              <span>
-                <b>{t.menu}</b>
-                <b>{t.close}</b>
+          <div className="rt">
+            <LangSwitch />
+            <button
+              ref={button}
+              className="mb"
+              type="button"
+              aria-expanded={open}
+              aria-controls="menu"
+              aria-label={open ? t.closeMenu : t.openMenu}
+              onClick={() => setOpen((o) => !o)}
+            >
+              <span className="tx" aria-hidden="true">
+                <span>
+                  <b>{t.menu}</b>
+                  <b>{t.close}</b>
+                </span>
               </span>
-            </span>
-            <span className="ic" aria-hidden="true" />
-          </button>
+              <span className="ic" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -226,7 +236,7 @@ function SiteBar({ onHome }: { onHome: boolean }) {
             <ul className="big">
               {sections.map((id, i) => (
                 <li key={id}>
-                  <Link href={`/#${id}`} style={{ "--i": i } as React.CSSProperties} onClick={(e) => jump(e, id)}>
+                  <Link href={localePath(lang, `/#${id}`)} style={{ "--i": i } as React.CSSProperties} onClick={(e) => jump(e, id)}>
                     {t[id]}
                     <span aria-hidden="true">
                       <Arrow />
@@ -242,7 +252,7 @@ function SiteBar({ onHome }: { onHome: boolean }) {
               <ul className="cs">
                 {projects.map((p) => (
                   <li key={p.slug}>
-                    <Link href={casePath(p.slug)}>
+                    <Link href={casePath(lang, p.slug)}>
                       <img src={`/img/h-${p.image}.webp`} width="480" height="283" alt="" loading="lazy" />
                       <span>
                         <b>{p.title}</b>

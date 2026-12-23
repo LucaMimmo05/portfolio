@@ -4,11 +4,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { icons } from "@/data/icons";
 import { skills } from "@/data/skills";
 import { prefersStill } from "@/lib/motion";
-import { texts } from "@/lib/texts";
+import { useTexts } from "@/lib/lang";
 
 /** Wall of logos; a filter brings the chosen group to the front. A tile lights up only under the mouse. */
 export default function Skills() {
-  const t = texts.skills;
+  const t = useTexts().skills;
   const [group, setGroup] = useState(0);
   const [lit, setLit] = useState<string | null>(null);
   const filters = useRef<HTMLDivElement>(null);
@@ -101,7 +101,7 @@ export default function Skills() {
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path pathLength="1" d={icons[s.name]} />
             </svg>
-            <b>{s.name}</b>
+            <b>{s.name === "API REST" ? t.restApi : s.name}</b>
             <span>{s.where}</span>
           </li>
         ))}

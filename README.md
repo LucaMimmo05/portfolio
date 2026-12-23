@@ -1,6 +1,6 @@
 # lucamimmo.dev
 
-Personal portfolio built with Next.js and TypeScript. The site is in Italian.
+Personal portfolio built with Next.js and TypeScript. The site is in Italian (`/`) and English (`/en`).
 
 ## Stack
 
@@ -19,23 +19,25 @@ Personal portfolio built with Next.js and TypeScript. The site is in Italian.
 - Everything rests under `prefers-reduced-motion`
 - SEO: per-page metadata, canonical URLs, generated share images, JSON-LD, `sitemap.xml`, `robots.txt`, web manifest
 - Contact form via [Resend](https://resend.com) (`/api/contact`) with honeypot, minimum fill time, validation, same-origin check and a per-IP rate limit
-- Addresses of the old two-language site (`/en/...`, `/it/...`) redirect to the Italian page
+- Two languages with hreflang alternates and a switch in the bar. Italian pages are built under `/it` and served at the root by a rewrite in `next.config.ts`; `/it/...` redirects there
 - Vercel Web Analytics
 
 ## Project structure
 
 ```
 app/
-  layout.tsx              # Fonts, metadata, background, bar and footer
-  page.tsx                # Homepage
-  work/[slug]/            # Case studies + share images
+  [lang]/layout.tsx       # Fonts, metadata, background, bar and footer
+  [lang]/page.tsx         # Homepage
+  [lang]/work/[slug]/     # Case studies + share images
+  [lang]/[...rest]/       # Any other address: 404
   api/contact/route.ts    # Contact form endpoint
   globals.css             # All the styles
 components/               # One file per section, plus Background, Navbar, Opening, CaseStudy, Screens
 lib/
-  texts.ts                # Every text on the site
+  texts/                  # Every text on the site: it.ts sets the shape, en.ts follows it
+  lang.tsx                # Current language for client components
   liquid.ts               # Background and footer name drawing
-  site.ts                 # Site URL, contacts, sections
+  site.ts                 # Site URL, contacts, sections, addresses per language
   jsonld.tsx, og.tsx      # Structured data, share images
 data/                     # Projects, skills, technology logos
 public/img/               # Project screens and the frames of the Blender object
@@ -46,7 +48,7 @@ design/vecchio-sito/      # Components of the previous version, not used
 ## Adding a project
 
 1. Add an entry to `data/projects.ts` (slug, links, tags, colours, image prefix).
-2. Add its texts under `projects.<key>` in `lib/texts.ts`; `gallery` follows the order of the screens.
+2. Add its texts under `projects.<key>` in `lib/texts/it.ts` and `lib/texts/en.ts`; `gallery` follows the order of the screens.
 3. Add the images: `public/img/f-*.webp` (carousel), `h-*.webp` (mark), `c/*.webp` (case study).
 4. The carousel is designed for three projects.
 

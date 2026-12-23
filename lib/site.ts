@@ -1,3 +1,5 @@
+import { locales, type Lang } from "@/lib/texts";
+
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://lucamimmo.dev").replace(/\/$/, "");
 
 export const site = {
@@ -14,4 +16,25 @@ export const absoluteUrl = (path: string) => `${siteUrl}${path === "/" ? "" : pa
 export const sections = ["work", "experience", "skills", "contact"] as const;
 export type Section = (typeof sections)[number];
 
-export const casePath = (slug: string) => `/work/${slug}`;
+/** Address of a page in a language: Italian lives at the root, English under /en. */
+export function localePath(lang: Lang, path = "/") {
+  if (lang === "it") return path;
+  return `/${lang}${path.replace(/^\/(?=#|$)/, "")}`;
+}
+
+/** The page's address without its language. While prerendering, Italian pages are seen under /it. */
+export const neutralPath = (pathname: string) => pathname.replace(/^\/(it|en)(?=\/|$)/, "") || "/";
+
+export const casePath = (lang: Lang, slug: string) => localePath(lang, `/work/${slug}`);
+
+/** Canonical address of a page plus its versions in every language. */
+export const alternatesFor = (lang: Lang, path = "/") => ({
+  canonical: localePath(lang, path),
+  languages: {
+    ...Object.fromEntries(locales.map((l) => [l, localePath(l, path)])),
+    // Visitors who read neither language get English
+    "x-default": localePath("en", path),
+  },
+});
+
+export const ogLocale: Record<Lang, string> = { it: "it_IT", en: "en_US" };

@@ -1,5 +1,5 @@
-/** Every text on the site. */
-export const texts = {
+/** Italian texts: they set the shape that every other language follows. */
+export const it = {
   seo: {
     title: "Luca Mimmo | Full-Stack Web Developer Portfolio",
     description: "Portfolio di Luca Mimmo, sviluppatore web full-stack: React, Next.js, TypeScript, Java, Spring Boot e PostgreSQL. Web app, API REST e progetti software.",
@@ -8,12 +8,19 @@ export const texts = {
     projectSuffix: "Progetto di Luca Mimmo",
     home: "Home",
   },
+  /** Words on the share images. */
+  og: {
+    role: "Sviluppatore full-stack", homeAlt: "Luca Mimmo, sviluppatore full-stack", caseAlt: "Caso studio di Luca Mimmo",
+    devhub: ["Il tuo lavoro da dev,", "in un unico posto."],
+    newmann: ["Rispondi alle email nella", "metà del tempo"],
+  },
   nav: {
     work: "Progetti", experience: "Esperienza", skills: "Competenze", contact: "Contatti",
     menu: "Menu", close: "Chiudi", openMenu: "Menu", closeMenu: "Chiudi il menu", closeCase: "Chiudi il caso studio",
     caseStudies: "Casi studio", sections: "Sezioni",
     caseStudiesFooter: "Casi studio, in fondo", sectionsFooter: "Sezioni, in fondo",
     logoTop: "Luca Mimmo, torna all'inizio", logoHome: "Torna alla homepage",
+    language: "Lingua",
   },
   cv: "Scarica il CV",
   role: "Sviluppatore full-stack a Gallarate, disponibile per un nuovo ruolo.",
@@ -53,6 +60,8 @@ export const texts = {
   skills: {
     title: "Competenze", filter: "Filtra le competenze",
     groups: ["Tutte", "Interfaccia", "Backend", "Dati e integrazioni"],
+    /** The one technology whose name changes with the language. */
+    restApi: "API REST",
   },
   projects: {
     devhub: {
@@ -166,5 +175,3 @@ export const texts = {
   footer: { rights: "Tutti i diritti riservati.", top: "Torna su" },
   notFound: { title: "Questa pagina non esiste", cta: "Torna alla homepage" },
 } as const;
-
-export type Texts = typeof texts;

@@ -2,10 +2,11 @@ import Link from "next/link";
 import FooterName from "@/components/FooterName";
 import { SocialIcon } from "@/components/icons";
 import { projects } from "@/data/projects";
-import { casePath, sections, site } from "@/lib/site";
-import { texts } from "@/lib/texts";
+import { casePath, localePath, sections, site } from "@/lib/site";
+import { getTexts, type Lang } from "@/lib/texts";
 
-export default function Footer() {
+export default function Footer({ lang }: { lang: Lang }) {
+  const texts = getTexts(lang);
   const t = texts.footer;
   const nav = texts.nav;
   return (
@@ -47,7 +48,7 @@ export default function Footer() {
           <ul>
             {sections.map((id) => (
               <li key={id}>
-                <Link href={`/#${id}`}>{nav[id]}</Link>
+                <Link href={localePath(lang, `/#${id}`)}>{nav[id]}</Link>
               </li>
             ))}
           </ul>
@@ -57,7 +58,7 @@ export default function Footer() {
           <ul>
             {projects.map((p) => (
               <li key={p.slug}>
-                <Link href={casePath(p.slug)}>{p.title}</Link>
+                <Link href={casePath(lang, p.slug)}>{p.title}</Link>
               </li>
             ))}
           </ul>

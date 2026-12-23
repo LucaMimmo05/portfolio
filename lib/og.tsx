@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { LM } from "@/components/icons";
-import { texts } from "@/lib/texts";
+import { getTexts, type Lang } from "@/lib/texts";
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -35,21 +35,21 @@ const frame = {
 };
 
 /** The hero sentence on the site's blue. Kept sparse so it reads as a thumbnail. */
-export async function renderHomeOg() {
-  const t = texts.hero;
+export async function renderHomeOg(lang: Lang) {
+  const { hero: t, og } = getTexts(lang);
   return new ImageResponse(
     (
       <div style={{ ...frame, backgroundImage: "radial-gradient(circle at 78% 18%, rgba(31,95,255,0.55), rgba(10,13,20,0) 58%), radial-gradient(circle at 8% 96%, rgba(18,39,99,0.95), rgba(10,13,20,0) 55%)" }}>
         <svg width="125" height="64" viewBox="0 0 15.6 8">
           <path d={LM} fill="#fff" />
         </svg>
-        <div style={{ display: "flex", flexDirection: "column", fontWeight: 600, fontSize: 84, lineHeight: 1.12, letterSpacing: -3.4 }}>
+        <div style={{ display: "flex", flexDirection: "column", fontWeight: 600, fontSize: lang === "en" ? 72 : 84, lineHeight: 1.12, letterSpacing: -3.4 }}>
           <span>{t.hello}</span>
           <span>{`${t.build} ${t.apps}`}</span>
           <span>{`${t.from} ${t.to}`}</span>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28 }}>
-          <span style={{ color: "#aeb9ce" }}>Sviluppatore full-stack</span>
+          <span style={{ color: "#aeb9ce" }}>{og.role}</span>
           <span style={{ fontFamily: "Geist Mono" }}>lucamimmo.dev</span>
         </div>
       </div>
@@ -65,11 +65,13 @@ const dataUri = async (file: string, mime: string) =>
  * Share image for a case study: the project's own brand cover (same idea as the home cards),
  * with a slim strip at the bottom saying whose project it is and where to read it.
  */
-export async function renderCaseStudyOg({ projectKey, label, path }: {
+export async function renderCaseStudyOg({ lang, projectKey, label, path }: {
+  lang: Lang;
   projectKey: "devhub" | "pokemon" | "newmann";
   label: string;
   path: string;
 }) {
+  const { og } = getTexts(lang);
   const light = projectKey === "newmann";
   const strip = (
     <div
@@ -89,7 +91,7 @@ export async function renderCaseStudyOg({ projectKey, label, path }: {
   let body;
   if (projectKey === "devhub") {
     const [logo, shot] = await Promise.all([dataUri("devhub-logo.svg", "image/svg+xml"), dataUri("devhub-dashboard.jpg", "image/jpeg")]);
-    const copy = ["Il tuo lavoro da dev,", "in un unico posto."];
+    const copy = og.devhub;
     // Same ambient surface as the home card (glow, dashboard in a window frame); the fine grid is left out,
     // Satori does not render it. The frame stops at the strip so the path stays readable.
     body = (
@@ -137,7 +139,7 @@ export async function renderCaseStudyOg({ projectKey, label, path }: {
     );
   } else {
     const [wordmark, octopus] = await Promise.all([dataUri("newmann-wordmark.png", "image/png"), dataUri("newmann-octopus.png", "image/png")]);
-    const copy = ["Rispondi alle email nella", "metà del tempo"];
+    const copy = og.newmann;
     body = (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px 138px", backgroundImage: "radial-gradient(circle at 100% 0%, rgba(34,151,153,0.22), rgba(247,247,247,0) 55%)", backgroundColor: "#f7f7f7" }}>
         <img src={octopus} width={520} height={474} alt="" style={{ position: "absolute", right: -60, bottom: -40, opacity: 0.08 }} />

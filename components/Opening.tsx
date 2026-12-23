@@ -64,7 +64,7 @@ export default function Opening() {
           { duration: 900, delay: 1150 + i * 170, easing: EASE, fill: "backwards" },
         );
       });
-      [$(".foot>div"), $(".isl"), $(".mb")].forEach((x, i) =>
+      [$(".foot>div"), $(".isl"), $(".rt")].forEach((x, i) =>
         x?.animate(
           { opacity: [0, 1], transform: [`translateY(${i ? -16 : 24}px)`, "none"] },
           { duration: 800, delay: 900, easing: EASE, fill: "backwards" },

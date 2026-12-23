@@ -1,9 +1,10 @@
 import HeroStack from "@/components/HeroStack";
 import HeroWork from "@/components/HeroWork";
 import { site } from "@/lib/site";
-import { texts } from "@/lib/texts";
+import { getTexts, type Lang } from "@/lib/texts";
 
-export default function Hero() {
+export default function Hero({ lang }: { lang: Lang }) {
+  const texts = getTexts(lang);
   const t = texts.hero;
   return (
     <section className="hero panel" id="top" aria-label={t.label} data-liquid="#0f225e">

@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
-import { texts } from "@/lib/texts";
+import { useTexts } from "@/lib/lang";
 
 export default function CopyEmail() {
-  const t = texts.contact;
+  const t = useTexts().contact;
   const [result, setResult] = useState<string | null>(null);
 
   useEffect(() => {

@@ -1,6 +1,6 @@
-import { texts } from "@/lib/texts";
+import type { Texts } from "@/lib/texts";
 
-export type ProjectKey = keyof (typeof texts)["projects"];
+export type ProjectKey = keyof Texts["projects"];
 export type LinkKind = "live" | "frontend" | "backend" | "code";
 
 export type Project = {
@@ -67,8 +67,8 @@ export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
-/** Words on a project's link: "Apri DevHub", "Codice frontend". Newmann is known by its address. */
-export function linkLabel(project: Project, kind: LinkKind) {
+/** Words on a project's link: "Open DevHub", "Frontend code". Newmann is known by its address. */
+export function linkLabel(texts: Texts, project: Project, kind: LinkKind) {
   const label = texts.work.links[kind];
   return kind === "live" ? `${label} ${project.key === "newmann" ? project.host : project.title}` : label;
 }

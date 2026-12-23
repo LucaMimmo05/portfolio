@@ -2,12 +2,12 @@ import ContactForm from "@/components/ContactForm";
 import CopyEmail from "@/components/CopyEmail";
 import { OutArrow, SocialIcon } from "@/components/icons";
 import { site } from "@/lib/site";
-import { texts } from "@/lib/texts";
+import { getTexts, type Lang } from "@/lib/texts";
 
 const shortUrl = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, "");
 
-export default function Contact() {
-  const t = texts.contact;
+export default function Contact({ lang }: { lang: Lang }) {
+  const t = getTexts(lang).contact;
   return (
     <section id="contact" aria-labelledby="contact-title" data-liquid="#143aab">
       <div className="end">

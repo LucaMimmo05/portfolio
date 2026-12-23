@@ -6,7 +6,7 @@ import { Arrow } from "@/components/icons";
 import { linkLabel, projects } from "@/data/projects";
 import { carousel, prefersStill } from "@/lib/motion";
 import { casePath } from "@/lib/site";
-import { texts } from "@/lib/texts";
+import { useLang, useTexts } from "@/lib/lang";
 
 const N = projects.length;
 /** Place of project i when `at` is in the middle: -1 left, 0 centre, 1 right. */
@@ -14,6 +14,8 @@ const offset = (i: number, at: number) => ((i - at + N + 1) % N) - 1;
 
 /** Carousel: one project in the middle, the other two behind it. The background takes the project's colour. */
 export default function Projects() {
+  const lang = useLang();
+  const texts = useTexts();
   const t = texts.work;
   const [{ at, before }, setShown] = useState(() => ({ at: carousel.at, before: carousel.at }));
   const section = useRef<HTMLElement>(null);
@@ -119,7 +121,7 @@ export default function Projects() {
                   cards.current[i] = el;
                 }}
                 className={far ? "pr far" : "pr"}
-                href={casePath(q.slug)}
+                href={casePath(lang, q.slug)}
                 data-o={o}
                 tabIndex={o ? -1 : 0}
                 draggable={false}
@@ -168,11 +170,11 @@ export default function Projects() {
           </button>
         </div>
         <div className="row">
-          <Link className="btn go" href={casePath(p.slug)} aria-label={`${t.cta} ${p.title}`}>
+          <Link className="btn go" href={casePath(lang, p.slug)} aria-label={`${t.cta} ${p.title}`}>
             {t.cta}
           </Link>
           <a className="btn o site" href={p.links[0].href}>
-            {linkLabel(p, p.links[0].kind)}
+            {linkLabel(texts, p, p.links[0].kind)}
           </a>
         </div>
       </div>

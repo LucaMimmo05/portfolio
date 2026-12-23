@@ -2,14 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { prefersStill } from "@/lib/motion";
-import { texts } from "@/lib/texts";
+import { useTexts } from "@/lib/lang";
 
 const css = (vars: Record<string, string | number>) => vars as React.CSSProperties;
 const many = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 /** The three levels of an application; a signal travels from the interface to the database and back. */
 export default function About() {
-  const t = texts.about;
+  const t = useTexts().about;
   const list = useRef<HTMLUListElement>(null);
   const [running, setRunning] = useState(false);
 
