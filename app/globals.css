@@ -588,6 +588,9 @@ main {
   gap: 24px;
   color: var(--soft);
 }
+.foot .row {
+  justify-content: center;
+}
 .in {
   display: inline-block;
   position: relative;
