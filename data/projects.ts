@@ -1,99 +1,74 @@
-import type { translations } from "@/lib/translations";
+import { texts } from "@/lib/texts";
 
-export type ProjectKey = keyof (typeof translations)["en"]["projects"];
-
-/** Screenshot in /public; its alt text lives in translations (`gallery`, same order). */
-export type ProjectImage = { src: string; width: number; height: number };
+export type ProjectKey = keyof (typeof texts)["projects"];
+export type LinkKind = "live" | "frontend" | "backend" | "code";
 
 export type Project = {
   slug: string;
   key: ProjectKey;
-  num: string;
   title: string;
   year: string;
+  /** Technologies, by their name in data/icons.ts when they have a logo. */
   tags: string[];
-  links?: { label: string; href: string }[];
-  images: ProjectImage[];
-  /** Same screen on desktop, tablet (768px) and mobile (390px), for the responsive showcase. */
-  devices?: { desktop: ProjectImage; tablet: ProjectImage; mobile: ProjectImage };
+  /** The first link is the main one. */
+  links: { kind: LinkKind; href: string }[];
+  /** Host shown in the drawn browser bar. */
+  host: string;
+  /** Prefix of its images: /img/f-<image>.webp (carousel), /img/h-<image>.webp (mark), /img/c/<image>-<n>.webp (screens). */
+  image: string;
+  /** The project's own colour, bright and dark: background, buttons, selection. */
+  tint: readonly [bright: string, dark: string];
 };
 
 export const projects: Project[] = [
   {
     slug: "newmann",
     key: "newmann",
-    num: "01",
     title: "Newmann",
     year: "2026",
-    tags: ["Spring Boot", "Java", "Next.js", "REST API", "OAuth2", "Gmail API", "Microsoft Graph", "Stripe"],
-    links: [
-      { label: "Website", href: "https://newmann.ai" },
-    ],
-    images: [
-      { src: "/work/newmann/app-dashboard-v2.webp", width: 4320, height: 2700 },
-      { src: "/work/newmann/app-labels-v2.webp", width: 4320, height: 2700 },
-      { src: "/work/newmann/app-assistant-v3.webp", width: 3300, height: 2064 },
-      { src: "/work/newmann/app-rule-v3.webp", width: 3360, height: 2100 },
-      { src: "/work/newmann/app-drafts-v7.webp", width: 3552, height: 2220 },
-    ],
-    devices: {
-      desktop: { src: "/work/newmann/app-dashboard-v2.webp", width: 4320, height: 2700 },
-      tablet: { src: "/work/newmann/app-dash-tablet-v2.webp", width: 2304, height: 3072 },
-      mobile: { src: "/work/newmann/app-dash-mobile.webp", width: 1170, height: 2532 },
-    },
+    tags: ["Java", "Spring Boot", "Next.js", "API REST", "OAuth2", "Gmail API", "Microsoft Graph", "Stripe"],
+    links: [{ kind: "live", href: "https://newmann.ai" }],
+    host: "newmann.ai",
+    image: "newmann",
+    tint: ["#127a7c", "#0b4d50"],
   },
   {
     slug: "devhub",
     key: "devhub",
-    num: "02",
     title: "DevHub",
     year: "2025",
-    tags: ["React", "TypeScript", "Vite", "TanStack Query", "Quarkus", "Java", "PostgreSQL", "GitHub API"],
+    tags: ["React", "TypeScript", "Java", "Quarkus", "PostgreSQL", "GitHub API"],
     links: [
-      { label: "GitHub FE", href: "https://github.com/LucaMimmo05/devhub-fe" },
-      { label: "GitHub BE", href: "https://github.com/LucaMimmo05/devhub-be" },
-      { label: "Live", href: "https://devhub-fe.vercel.app/" },
+      { kind: "live", href: "https://devhub-fe.vercel.app/" },
+      { kind: "frontend", href: "https://github.com/LucaMimmo05/devhub-fe" },
+      { kind: "backend", href: "https://github.com/LucaMimmo05/devhub-be" },
     ],
-    images: [
-      { src: "/work/devhub/dashboard-16x10.webp", width: 4320, height: 2700 },
-      { src: "/work/devhub/note-16x10.webp", width: 2520, height: 1575 },
-      { src: "/work/devhub/github-16x10.webp", width: 4320, height: 2700 },
-      { src: "/work/devhub/repo-16x10.webp", width: 4320, height: 2700 },
-      { src: "/work/devhub/projects-list-16x10.webp", width: 4320, height: 2700 },
-      { src: "/work/devhub/project-detail-16x10.webp", width: 4320, height: 2700 },
-      { src: "/work/devhub/palette-16x10.webp", width: 2040, height: 1275 },
-      { src: "/work/devhub/auth-16x10.webp", width: 4320, height: 2700 },
-    ],
-    devices: {
-      desktop: { src: "/work/devhub/dashboard-16x10.webp", width: 4320, height: 2700 },
-      tablet: { src: "/work/devhub/tablet-responsive.webp", width: 2304, height: 3072 },
-      mobile: { src: "/work/devhub/mobile-responsive.webp", width: 1170, height: 2532 },
-    },
+    host: "devhub-fe.vercel.app",
+    image: "devhub",
+    tint: ["#1740b0", "#0f2a78"],
   },
   {
     slug: "pokemon-app",
     key: "pokemon",
-    num: "03",
     title: "Pokezone",
     year: "2025",
     tags: ["Angular", "TypeScript", "PokéAPI", "ApexCharts"],
     links: [
-      { label: "GitHub", href: "https://github.com/LucaMimmo05/pokezone" },
-      { label: "Live", href: "https://pokezone-phi.vercel.app/" },
+      { kind: "live", href: "https://pokezone-phi.vercel.app/" },
+      { kind: "code", href: "https://github.com/LucaMimmo05/pokezone" },
     ],
-    images: [
-      { src: "/work/pokemon-app/home.webp", width: 4320, height: 2700 },
-      { src: "/work/pokemon-app/dashboard.webp", width: 4320, height: 2700 },
-      { src: "/work/pokemon-app/detail.webp", width: 4320, height: 2700 },
-    ],
-    devices: {
-      desktop: { src: "/work/pokemon-app/home.webp", width: 4320, height: 2700 },
-      tablet: { src: "/work/pokemon-app/tablet.webp", width: 2304, height: 3072 },
-      mobile: { src: "/work/pokemon-app/mobile.webp", width: 1170, height: 2532 },
-    },
+    host: "pokezone-phi.vercel.app",
+    image: "pokezone",
+    tint: ["#c20002", "#7d0a10"],
   },
 ];
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
+}
+
+/** Words on a project's link: "Apri DevHub", "Codice frontend". Newmann is known by its address. */
+export function linkLabel(project: Project, kind: LinkKind) {
+  const label = texts.work.links[kind];
+  return kind === "live" ? `${label} ${project.key === "newmann" ? project.host : project.title}` : label;
 }

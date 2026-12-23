@@ -1,0 +1,23 @@
+/** Technologies by group (interface, backend, data and integrations), each with where it was used. */
+export const skills: readonly { name: string; where: string; group: 1 | 2 | 3 }[] = [
+  { name: "React", where: "DevHub", group: 1 },
+  { name: "Next.js", where: "Newmann", group: 1 },
+  { name: "TypeScript", where: "DevHub, Pokezone", group: 1 },
+  { name: "Angular", where: "Pokezone", group: 1 },
+  { name: "Vue", where: "Link IT Europe", group: 1 },
+  { name: "Tailwind CSS", where: "DevHub", group: 1 },
+  { name: "Java", where: "Newmann, DevHub", group: 2 },
+  { name: "Spring Boot", where: "Newmann", group: 2 },
+  { name: "Quarkus", where: "DevHub", group: 2 },
+  { name: "Laravel", where: "ITMEDIANET", group: 2 },
+  { name: "PHP", where: "ITMEDIANET", group: 2 },
+  { name: "API REST", where: "Newmann, DevHub", group: 2 },
+  { name: "PostgreSQL", where: "Newmann, DevHub", group: 3 },
+  { name: "MySQL", where: "ITMEDIANET", group: 3 },
+  { name: "Supabase", where: "Newmann", group: 3 },
+  { name: "OAuth2", where: "Newmann, DevHub", group: 3 },
+  { name: "Gmail API", where: "Newmann", group: 3 },
+  { name: "Microsoft Graph", where: "Newmann", group: 3 },
+  { name: "Stripe", where: "Newmann", group: 3 },
+  { name: "GitHub API", where: "DevHub", group: 3 },
+];

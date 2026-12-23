@@ -1,41 +1,85 @@
 "use client";
-import { useLang } from "@/context/LangContext";
-import AnimateIn from "@/components/AnimateIn";
-import { Pill } from "@/components/ui";
-import { RevealWords } from "@/components/motion";
 
+import { useCallback, useEffect, useRef, useState } from "react";
+import { prefersStill } from "@/lib/motion";
+import { texts } from "@/lib/texts";
+
+const css = (vars: Record<string, string | number>) => vars as React.CSSProperties;
+const many = (n: number) => Array.from({ length: n }, (_, i) => i);
+
+/** The three levels of an application; a signal travels from the interface to the database and back. */
 export default function About() {
-  const { t } = useLang();
-  return (
-    <section id="about" className="px-4 md:px-6 py-28 md:py-36">
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start px-2 md:px-8">
-        <AnimateIn className="lg:col-span-5">
-          <Pill>{t.about.label}</Pill>
-          <h2 className="mt-6 font-medium text-white leading-[1.04] tracking-[-0.03em]" style={{ fontSize: "clamp(2.2rem, 4.6vw, 3.8rem)" }}>
-            <RevealWords text={t.about.h1} />
-            <br />
-            <RevealWords text={t.about.h2} className="text-white/60" delay={200} />
-          </h2>
-        </AnimateIn>
+  const t = texts.about;
+  const list = useRef<HTMLUListElement>(null);
+  const [running, setRunning] = useState(false);
 
-        <AnimateIn delay={120} className="lg:col-span-7 lg:pt-14">
-          <div className="space-y-6 max-w-2xl">
-            <p className="text-white/70 text-lg leading-relaxed [text-wrap:pretty]">{t.about.p1}</p>
-            <p className="text-white/55 text-lg leading-relaxed [text-wrap:pretty]">{t.about.p2}</p>
-          </div>
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {t.about.facts.map((item) => (
-              <div
-                key={item.label}
-                className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5"
-              >
-                <p className="font-mono text-xs text-white/60 mb-2">{item.label}</p>
-                <p className="text-[15px] font-medium text-white/85">{item.value}</p>
-              </div>
-            ))}
-          </div>
-        </AnimateIn>
+  const travel = useCallback(() => {
+    if (!prefersStill()) setRunning(true);
+  }, []);
+  useEffect(() => {
+    if (!running) return;
+    const timer = setTimeout(() => setRunning(false), 3800);
+    return () => clearTimeout(timer);
+  }, [running]);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        travel();
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(list.current!);
+    return () => io.disconnect();
+  }, [travel]);
+
+  return (
+    <section className="about" aria-labelledby="about-title" data-liquid="#143aab">
+      <h2 className="big2" id="about-title">
+        {t.title}
+      </h2>
+      <div className="in2">
+        <p>{t.p1}</p>
+        <p>{t.p2}</p>
       </div>
+      <ul ref={list} className={running ? "lv go" : "lv"} onPointerEnter={(e) => e.pointerType === "mouse" && travel()}>
+        <li>
+          <div className="vz" aria-hidden="true">
+            <div className="wn">
+              {many(5).map((i) => (
+                <i key={i} style={css({ "--k": 4 - i })} />
+              ))}
+            </div>
+          </div>
+          <h3>{t.ui.title}</h3>
+          <p>{t.ui.body}</p>
+        </li>
+        <li>
+          <div className="vz" aria-hidden="true">
+            <div className="ep">
+              {many(48).map((i) => (
+                <i key={i} style={css({ "--k": i })} />
+              ))}
+            </div>
+          </div>
+          <h3>{t.api.title}</h3>
+          <p>{t.api.body}</p>
+        </li>
+        <li>
+          <div className="vz" aria-hidden="true">
+            <div className="db">
+              {[82, 58, 94, 66, 76].map((width, i) => (
+                <i key={i} style={css({ "--k2": i })}>
+                  <b style={css({ "--k": `${width}%` })} />
+                </i>
+              ))}
+            </div>
+          </div>
+          <h3>{t.data.title}</h3>
+          <p>{t.data.body}</p>
+        </li>
+      </ul>
     </section>
   );
 }

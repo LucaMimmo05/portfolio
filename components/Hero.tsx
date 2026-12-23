@@ -1,80 +1,45 @@
-"use client";
-import { useLang } from "@/context/LangContext";
+import HeroStack from "@/components/HeroStack";
+import HeroWork from "@/components/HeroWork";
 import { site } from "@/lib/site";
-import StackScene from "@/components/StackScene";
-
-const EASE = "cubic-bezier(0.32,0.72,0,1)";
-
-/** Each letter rises out of its own mask, one after another. */
-function Letters({ word, start, className = "", style }: { word: string; start: number; className?: string; style?: React.CSSProperties }) {
-  return (
-    <span className={`block ${className}`} style={style} aria-hidden="true">
-      {[...word].map((ch, i) => (
-        <span key={i} className="inline-block overflow-hidden align-bottom pb-[0.06em] -mb-[0.06em] px-[0.05em] -mx-[0.05em]">
-          <span className="letter-rise inline-block" style={{ animationDelay: `${start + i * 0.055}s` }}>{ch}</span>
-        </span>
-      ))}
-    </span>
-  );
-}
+import { texts } from "@/lib/texts";
 
 export default function Hero() {
-  const { t } = useLang();
-  // Sized by width and height, so the whole hero fits on short laptop screens too
-  const nameSize = { fontSize: "clamp(4.25rem, min(11.5vw, 19dvh), 15.5rem)" };
-
+  const t = texts.hero;
   return (
-    <section className="relative px-4 md:px-6 pt-24">
-      <div className="relative min-h-[calc(100dvh-6rem)] px-2 md:px-10 pt-6 md:pt-8 pb-10 md:pb-14 flex flex-col">
-        {/* Status: available, and what I'm looking for */}
-        <p className="anim-fade relative z-10 self-start inline-flex items-center gap-2 font-mono text-xs text-white/55" style={{ animationDelay: "0.1s" }}>
-          <span className="w-1.5 h-1.5 rounded-full bg-ok" aria-hidden="true" />
-          <span className="text-white/80">{t.hero.open}</span>
-          <span className="text-white/25" aria-hidden="true">·</span>
-          {t.hero.now}
-        </p>
-
-        <div className="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] items-center gap-6 lg:gap-4 py-8 lg:py-4">
-          {/* Name, what I do, actions */}
-          <div>
-            {/* The name is the page's only h1 */}
-            <h1 className="font-medium leading-[0.84] tracking-[-0.05em]" style={nameSize} aria-label="Luca Mimmo">
-              <Letters word="Luca" start={0.15} className="text-white" />
-              <Letters word="Mimmo" start={0.4} className="name-outline" />
-            </h1>
-
-            <p className="anim-fade-up mt-8 md:mt-10 max-w-xl text-lg md:text-xl text-white/70 leading-relaxed [text-wrap:pretty]" style={{ animationDelay: "0.75s" }}>
-              {t.hero.lead}
-            </p>
-
-            <div className="anim-fade-up mt-8 md:mt-10 flex flex-wrap items-center gap-3" style={{ animationDelay: "0.9s" }}>
-              <a
-                href="#work"
-                onClick={(e) => { e.preventDefault(); document.getElementById("work")?.scrollIntoView({ behavior: "smooth" }); }}
-                className="group inline-flex items-center gap-3 rounded-full bg-white pl-6 pr-1.5 py-1.5 text-sm font-medium text-black hover:bg-white/85 active:scale-[0.98] transition-[background-color,transform] duration-200"
-                style={{ transitionTimingFunction: EASE }}
-              >
-                {t.hero.cta}
-                <span className="flex w-9 h-9 items-center justify-center rounded-full bg-black/[0.06] transition-transform duration-200 group-hover:translate-y-0.5" style={{ transitionTimingFunction: EASE }}>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </span>
-              </a>
-              <a
-                href={`mailto:${site.email}`}
-                className="rounded-full px-5 py-3 text-sm text-white/80 ring-1 ring-white/12 hover:ring-white/30 hover:text-white active:scale-[0.98] transition-[color,box-shadow,transform] duration-200"
-                style={{ transitionTimingFunction: EASE }}
-              >
-                {t.hero.email}
-              </a>
-            </div>
-          </div>
-
-          {/* The full stack, as an object */}
-          <div className="relative anim-fade mx-auto w-full max-w-[320px] sm:max-w-[440px] lg:max-w-[min(660px,68dvh)] 2xl:max-w-[min(880px,70dvh)] min-[2200px]:max-w-[min(1040px,72dvh)]" style={{ animationDelay: "0.2s" }}>
-            <StackScene labels={t.hero.layers} ariaLabel={t.hero.stackLabel} replayLabel={t.hero.replay} />
+    <section className="hero panel" id="top" aria-label={t.label} data-liquid="#0f225e">
+      <div className="foot">
+        <h1>
+          <span className="ln">
+            <span>{t.hello}</span>
+          </span>{" "}
+          <span className="ln">
+            <span>
+              {t.build}{" "}
+              <span className="nb sw">
+                <HeroWork label={t.seeWork} /> <span>{t.apps}</span>
+              </span>
+            </span>
+          </span>{" "}
+          <span className="ln">
+            <span>
+              <span className="nb">
+                {t.from} <HeroStack />
+              </span>{" "}
+              {t.to}
+            </span>
+          </span>
+        </h1>
+        <div>
+          <p>{texts.role}</p>
+          <div className="row">
+            <a className="btn" href="#contact">
+              {t.cta}
+            </a>
+            <a className="btn o" href={site.cv}>
+              {texts.cv}
+            </a>
           </div>
         </div>
-
       </div>
     </section>
   );

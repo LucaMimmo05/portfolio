@@ -1,0 +1,178 @@
+<!doctype html><html lang="en"><head><title>DevHub, Home</title>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cousine&family=Noto+Sans:wght@400;700&display=block">
+<style>
+:root{--bg:oklch(.18 .03 260);--fg:oklch(.92 .01 260);--card:oklch(.21 .03 260);--primary:oklch(.55 .2 265);--muted:oklch(.23 .02 260);--mfg:oklch(.75 .02 255);--border:oklch(.28 .02 260);--sidebar:oklch(.2 .03 260);--accent:oklch(.27 .04 260);--red:#ff6467;--amber:#ffb900;--yellow:#fdc700;--green:#00d492}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.35 "Noto Sans",sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+ul{list-style:none}
+.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.row{display:flex;align-items:center}
+.p{color:var(--primary)}.r{color:var(--red)}.a{color:var(--amber)}.m{color:var(--mfg)}
+.btn{display:flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:12px;border:1px solid rgb(255 255 255/.1);background:rgb(255 255 255/.04);white-space:nowrap}
+.btn.pri{background:var(--primary);border-color:transparent;color:oklch(.98 .01 260);box-shadow:0 1px 3px oklch(.55 .2 265/.25)}
+.hero{position:relative;overflow:hidden;border-radius:20px;border:1px solid oklch(.28 .02 260/.8);background:radial-gradient(ellipse 60% 90% at 0 0,rgb(59 130 246/.2),transparent 60%),radial-gradient(ellipse 40% 70% at 100% 100%,rgb(57 211 83/.07),transparent 60%),#0d1526}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(rgb(255 255 255/.03) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.03) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:linear-gradient(to right,#000,transparent 75%);mask-image:linear-gradient(to right,#000,transparent 75%)}
+.hero>*{position:relative}
+.date{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mfg);line-height:18px}
+h1{font-weight:700;letter-spacing:-.025em}
+h1 b{font-weight:700}
+.stats{display:grid;gap:1px;border:1px solid rgb(255 255 255/.1);background:rgb(255 255 255/.07);border-radius:16px;overflow:hidden}
+.stats div{background:#0f1729}
+.stats b{display:block;font-weight:700;letter-spacing:-.02em;line-height:1}
+.stats span{display:block;font-size:13px;color:var(--mfg);line-height:18px;white-space:nowrap}
+.bar{height:6px;border-radius:9px;background:var(--muted);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--primary)}
+.week{background:rgb(255 255 255/.06)}
+.week i{width:27%;background:linear-gradient(to right in oklab,var(--primary),var(--green))}
+body{width:1200px;height:750px}
+aside{position:absolute;inset:0 auto 0 0;width:200px;background:var(--sidebar);border-right:1px solid var(--border)}
+.logo{height:54px;padding:0 17px;border-bottom:1px solid var(--border)}
+.logo img{width:88px;height:auto;display:block}
+.find{margin:12px 8px 0;height:36px;padding:0 7px 0 11px;gap:9px;border:1px solid var(--border);border-radius:11px;background:oklch(.18 .03 260/.4);color:var(--mfg)}
+.find span{flex:1}
+kbd{font:13px/20px Cousine,monospace;border:1px solid var(--border);background:var(--muted);border-radius:5px;padding:0 5px;margin-left:-4px}
+.lab{font-size:13px;color:oklch(.75 .02 255/.7);padding:0 16px;margin:16px 0 7px;line-height:18px}
+nav a{display:flex;align-items:center;gap:11px;height:36px;margin:0 8px 3px;padding:0 11px 0 9px;border-radius:11px;color:var(--mfg)}
+nav a.on{background:var(--accent);color:var(--fg)}
+nav .i{width:17px;height:17px}
+nav em{margin-left:auto;font-style:normal;font-size:13px;display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:9px;background:var(--red);flex:none}
+.user{position:absolute;left:0;right:0;bottom:0;height:64px;border-top:1px solid var(--border);padding:0 14px 0 13px;gap:10px}
+.user>b{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:oklch(.55 .2 265/.15);color:var(--primary);font-size:14px;font-weight:700}
+.user p{flex:1;line-height:19px}.user small{display:block;font-size:13px;line-height:17px;color:var(--mfg)}
+header{position:absolute;left:200px;right:0;top:0;height:54px;border-bottom:1px solid var(--border);padding:0 16px 0 18px;justify-content:space-between}
+header h2{font-size:17px;font-weight:700}
+header .btn{height:34px;padding:0 12px;gap:7px}
+main{position:absolute;left:216px;right:16px;top:68px;bottom:14px;display:grid;grid-template:176px 1fr/minmax(0,1fr) 340px;gap:14px}
+.hero{grid-column:1/-1;padding:19px 22px;display:flex;justify-content:space-between;align-items:flex-end}
+h1{font-size:36px;line-height:44px;margin-top:2px}
+.sum{font-size:15px;line-height:24px;color:var(--mfg);margin-top:2px;white-space:nowrap}.sum span:not([class]){color:var(--fg)}
+.acts{gap:8px;margin-top:12px}
+.acts kbd{font:13px/19px "Noto Sans";background:none;border-color:rgb(255 255 255/.1);margin-left:4px}
+.side{width:352px}
+.stats{grid-template-columns:86px 80px 1fr 78px}.stats div{padding:12px 0 9px 11px}.stats b{font-size:26px}.stats span{margin-top:6px}
+.wk{justify-content:space-between;font-size:14px;color:var(--mfg);margin:12px 0 6px;line-height:20px}.wk b{color:var(--fg);font-weight:700}
+.left{display:flex;flex-direction:column;gap:14px;min-width:0}
+.next{position:relative;overflow:hidden;height:118px;flex:none;border:1px solid oklch(.55 .2 265/.28);border-radius:16px;padding:13px 17px;background:radial-gradient(circle at 100% 0,oklch(.55 .2 265/.12),transparent 130px),linear-gradient(to bottom right,oklch(.55 .2 265/.09),oklch(.21 .03 260/.6) 50%)}
+.next .up{font-size:13px;letter-spacing:.12em;text-transform:uppercase;line-height:18px;gap:9px}
+.next .up i{width:7px;height:7px;border-radius:9px;background:var(--primary)}
+.next h3{font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.meta{font-size:14px;gap:15px;color:var(--mfg);margin-top:5px}.meta span{gap:6px}
+.meta .btn{margin-left:auto;height:34px;font-size:14px;padding:0 13px;gap:7px}
+.card{border:1px solid var(--border);border-radius:16px;background:oklch(.21 .03 260/.6);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.ch{height:42px;flex:none;padding:0 16px;border-bottom:1px solid oklch(.28 .02 260/.6);justify-content:space-between}
+.ch h3{font-size:15px;font-weight:700}.ch h3 small{font-size:14px;font-weight:400;color:var(--mfg);margin-left:6px}
+.ch a{font-size:14px;color:var(--mfg);gap:6px}.ch .i{width:14px;height:14px}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:8px 10px 0}
+.strip li{height:56px;border-radius:12px;background:oklch(.23 .02 260/.3);text-align:center;font-size:13px;line-height:17px;padding-top:4px;color:var(--mfg)}
+.strip b{display:block;font-size:14px;font-weight:700;color:var(--fg);line-height:17px}
+.strip li.on{background:oklch(.55 .2 265/.1);box-shadow:inset 0 0 0 1px oklch(.55 .2 265/.35)}.strip .on,.strip .on b{color:var(--primary)}
+.ds{display:flex;gap:3px;justify-content:center;align-items:center;height:6px;margin-top:5px}
+.ds i{width:6px;height:6px;border-radius:9px;background:var(--primary)}.ds .h{background:var(--red)}.ds .n{width:4px;height:4px;background:oklch(.75 .02 255/.25)}
+.g{font-size:13px;line-height:18px;padding:6px 16px 0;color:var(--mfg)}.g.r{color:var(--red)}.g i{font-style:normal;opacity:.6}
+.t{height:34px;padding:0 16px;gap:10px}
+.t.two{height:48px}
+.t .c{width:18px;height:18px;border-radius:50%;border:1.5px solid oklch(.75 .02 255/.5);flex:none}
+.t.two .c{border-color:var(--primary);background:oklch(.55 .2 265/.2)}
+.t p{flex:1;min-width:0;white-space:nowrap;line-height:20px;margin-top:-2px}.t p small{display:block;font-size:13px;line-height:17px;color:var(--primary)}
+.t .pr{width:113px;gap:6px;font-size:14px;color:var(--mfg);white-space:nowrap}
+.t .lu{width:26px;height:26px;border-radius:8px;background:var(--muted);font-size:13px;font-weight:700;display:grid;place-items:center;color:oklch(.92 .01 260/.8);letter-spacing:-.02em}
+.t .du{width:48px;text-align:right;font-size:14px;color:var(--mfg);white-space:nowrap}.t .du.r{color:var(--red)}
+.bd{width:64px;height:23px;border-radius:9px;font-size:13px;line-height:21px;text-align:center;border:1px solid}
+.bd.h{color:var(--red);background:rgb(251 44 54/.1);border-color:rgb(251 44 54/.3)}.bd.me{color:var(--yellow);background:rgb(240 177 0/.1);border-color:rgb(240 177 0/.3)}
+.more{margin-top:auto;height:36px;border-top:1px solid oklch(.28 .02 260/.6);justify-content:center;gap:7px;font-size:14px;color:var(--mfg)}.more .i{width:15px;height:15px}
+.pl{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:20px 15px 22px}
+.pl li{display:flex;gap:10px}
+.av{width:34px;height:34px;border-radius:11px;flex:none;display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--c);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 20%,transparent),color-mix(in srgb,var(--c) 8%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}
+.pb{flex:1;min-width:0}.pb>.row:first-child{justify-content:space-between}.pb .nm{font-size:16px;line-height:22px}.pb .in{font-size:13px;color:var(--mfg)}.pb .in.a{color:var(--amber)}
+.pg{gap:10px;margin-top:7px;font-size:14px;line-height:19px;color:var(--mfg)}.pg .bar{flex:1}
+.nx{margin-left:-2px;gap:4px;margin-top:5px;font-size:13px;line-height:18px;color:var(--mfg)}.nx .i{width:13px;height:13px}.nx span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+<symbol id="search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="folder-git-2" viewBox="0 0 24 24"><path d="M18 19a5 5 0 0 1-5-5v8"/><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"/><circle cx="13" cy="12" r="2"/><circle cx="20" cy="19" r="2"/></symbol>
+<symbol id="square-check-big" viewBox="0 0 24 24"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11 3 3L22 4"/></symbol>
+<symbol id="sticky-note" viewBox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/><path d="M15 3v5a1 1 0 0 0 1 1h5"/></symbol>
+<symbol id="command" viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></symbol>
+<symbol id="git-branch" viewBox="0 0 24 24"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+<symbol id="chevrons-up-down" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="list-plus" viewBox="0 0 24 24"><path d="M16 5H3"/><path d="M11 12H3"/><path d="M16 19H3"/><path d="M18 9v6"/><path d="M21 12h-6"/></symbol>
+<symbol id="file-plus-corner" viewBox="0 0 24 24"><path d="M11.35 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5.35"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M14 19h6"/><path d="M17 16v6"/></symbol>
+<symbol id="folder-kanban" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/></symbol>
+<symbol id="signal" viewBox="0 0 24 24"><path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+</svg>
+<aside>
+ <div class="logo row"><img src="../../../../public/work/devhub/logo.svg" alt="DevHub"></div>
+ <div class="find row"><svg class="i"><use href="#search"/></svg><span>Search…</span><kbd>Ctrl</kbd><kbd>K</kbd></div>
+ <nav>
+  <p class="lab">Workspace</p>
+  <a class="on"><span class="p"><svg class="i"><use href="#house"/></svg></span>Home</a>
+  <a><svg class="i"><use href="#folder-git-2"/></svg>Projects<em>5</em></a>
+  <a><svg class="i"><use href="#square-check-big"/></svg>Tasks<em><i class="dot"></i>12</em></a>
+  <p class="lab">Tools</p>
+  <a><svg class="i"><use href="#sticky-note"/></svg>Notes<em>6</em></a>
+  <a><svg class="i"><use href="#command"/></svg>Commands<em>8</em></a>
+  <a><svg class="i"><use href="#git-branch"/></svg>GitHub</a>
+ </nav>
+ <div class="user row"><b>LM</b><p>Luca Mimmo<small>@lucamimmo</small></p><span class="m"><svg class="i"><use href="#chevrons-up-down"/></svg></span></div>
+</aside>
+<header class="row"><h2>Home</h2><span class="btn pri"><svg class="i"><use href="#plus"/></svg>New<span style="opacity:.7"><svg class="i"><use href="#chevron-down"/></svg></span></span></header>
+<main>
+ <section class="hero">
+  <div>
+   <p class="date">Monday 12 October</p>
+   <h1>Good evening, <b class="p">Luca</b>.</h1>
+   <p class="sum">You have <span>3 tasks due today</span>, <span class="r">2 overdue</span> and <span class="a">2 reviews waiting on GitHub</span>.</p>
+   <div class="acts row"><span class="btn pri"><svg class="i"><use href="#list-plus"/></svg>New task</span><span class="btn"><svg class="i"><use href="#file-plus-corner"/></svg>New note</span><span class="btn m"><svg class="i"><use href="#search"/></svg>Search<kbd>Ctrl K</kbd></span></div>
+  </div>
+  <div class="side">
+   <div class="stats"><div><b class="p">3</b><span>Due today</span></div><div><b class="r">2</b><span>Overdue</span></div><div><b>2</b><span>In progress</span></div><div><b>5</b><span>Projects</span></div></div>
+   <p class="wk row"><span>Done this week</span><span><b>3</b> / 11</span></p>
+   <div class="bar week"><i></i></div>
+  </div>
+ </section>
+ <div class="left">
+  <section class="next">
+   <p class="up row p"><i></i>Up next</p>
+   <h3>Handle invoice.payment_failed webhook</h3>
+   <div class="meta row"><span class="row"><svg class="i"><use href="#folder-kanban"/></svg>Billing service</span><span class="r">3d late</span><span class="row r"><svg class="i"><use href="#signal"/></svg>High</span><span class="p">In progress</span><span class="btn pri"><svg class="i"><use href="#check"/></svg>Mark done</span></div>
+  </section>
+  <section class="card" style="flex:1">
+   <div class="ch row"><h3>My tasks <small>12</small></h3><a class="row">All tasks <svg class="i"><use href="#arrow-right"/></svg></a></div>
+   <ul class="strip">
+    <li class="on">Today<b>12</b><span class="ds"><i></i><i class="h"></i><i></i></span></li>
+    <li>Tue<b>13</b><span class="ds"><i></i></span></li>
+    <li>Wed<b>14</b><span class="ds"><i class="n"></i></span></li>
+    <li>Thu<b>15</b><span class="ds"><i></i></span></li>
+    <li>Fri<b>16</b><span class="ds"><i></i></span></li>
+    <li>Sat<b>17</b><span class="ds"><i class="n"></i></span></li>
+    <li>Sun<b>18</b><span class="ds"><i class="n"></i></span></li>
+   </ul>
+   <p class="g r">Overdue <i>1</i></p>
+   <div class="t row"><i class="c"></i><p>Fix token refresh race on cold start</p><span class="pr row"><svg class="i"><use href="#folder-kanban"/></svg>DevHub</span><span class="lu">LU</span><span class="du r">1d late</span><span class="bd h">High</span></div>
+   <p class="g">Today <i>3</i></p>
+   <div class="t two row"><i class="c"></i><p>Compact dashboard layout<small>In progress</small></p><span class="pr row"><svg class="i"><use href="#folder-kanban"/></svg>DevHub</span><span class="lu">LU</span><span class="du">today</span><span class="bd me">Medium</span></div>
+   <div class="t row"><i class="c"></i><p>Write migration for invoice_lines</p><span class="pr row"><svg class="i"><use href="#folder-kanban"/></svg>Billing service</span><span class="lu">LU</span><span class="du">today</span><span class="bd h">High</span></div>
+   <div class="t row"><i class="c"></i><p>Review Giulia's PR on dunning emails</p><span class="pr row"><svg class="i"><use href="#folder-kanban"/></svg>Billing service</span><span class="lu">LU</span><span class="du">today</span><span class="bd me">Medium</span></div>
+   <div class="more row">Show 7 more <svg class="i"><use href="#chevron-down"/></svg></div>
+  </section>
+ </div>
+ <section class="card">
+  <div class="ch row"><h3>Projects <small>7</small></h3><a class="row">All <svg class="i"><use href="#arrow-right"/></svg></a></div>
+  <ul class="pl">
+   <li><b class="av" style="--c:#10b981">B</b><div class="pb"><div class="row"><span class="nm">Billing service</span><span class="in a">in 6d</span></div><div class="pg row"><div class="bar"></div>0/3</div><div class="nx row"><svg class="i"><use href="#arrow-right"/></svg><span>Handle invoice.payment_failed webhook</span></div></div></li>
+   <li><b class="av" style="--c:#8b5cf6">D</b><div class="pb"><div class="row"><span class="nm">DevHub</span><span class="in">in 18d</span></div><div class="pg row"><div class="bar"><i style="width:33%"></i></div>2/6</div><div class="nx row"><svg class="i"><use href="#arrow-right"/></svg><span>Fix token refresh race on cold start</span></div></div></li>
+   <li><b class="av" style="--c:#06b6d4">M</b><div class="pb"><div class="row"><span class="nm">Mobile app spike</span><span class="in">in 27d</span></div><div class="pg row"><div class="bar"></div>0/1</div><div class="nx row"><svg class="i"><use href="#arrow-right"/></svg><span>Benchmark Expo cold start on Android</span></div></div></li>
+   <li><b class="av" style="--c:#f59e0b">P</b><div class="pb"><div class="row"><span class="nm">Portfolio v3</span><span class="in">in 41d</span></div><div class="pg row"><div class="bar"></div>0/2</div><div class="nx row"><svg class="i"><use href="#arrow-right"/></svg><span>Draft case study: Billing service</span></div></div></li>
+  </ul>
+ </section>
+</main>
+</body></html>
